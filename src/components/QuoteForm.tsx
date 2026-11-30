@@ -1,3 +1,4 @@
+import { recordLeadEvent } from "@/lib/leadEvents";
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { inputClass } from "@/components/home/ui";
 import { PHONE_DISPLAY } from "@/data/locations";
@@ -91,6 +92,7 @@ export default function QuoteForm({
         body: JSON.stringify({ ...formData, source }),
       });
       if (!response.ok) throw new Error("submit failed");
+      if (!formData.website.trim()) recordLeadEvent("generate_lead");
       setSubmitted(true);
       setFormData({ ...initialFormData, service: defaultService });
       onSubmitted?.();

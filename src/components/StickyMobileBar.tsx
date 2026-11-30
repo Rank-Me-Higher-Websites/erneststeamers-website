@@ -60,7 +60,7 @@ export default function StickyMobileBar({ scrollTo, callOnly = false }: StickyMo
     target?.querySelector<HTMLElement>("input[name='name']")?.focus();
   };
 
-  const quoteLabel = "Starts at $99 · Get a quote";
+  const quoteLabel = "Get a free quote";
 
   return (
     <div

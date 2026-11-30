@@ -1,3 +1,4 @@
+import { serviceDetails } from "@/data/serviceDetails";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logo from "@/assets/logo.png";
@@ -66,7 +67,7 @@ const Navbar = () => {
               ? "#areas-quote"
               : isCurrentPath(location.pathname, "/locations/franklin-park")
                 ? "#franklin-park-quote"
-                : null;
+                : serviceDetails.some(detail => isCurrentPath(location.pathname, detail.path)) ? "#service-quote" : null;
 
   const quote = quoteHref ? (
     <a href={quoteHref} className={quoteClass} aria-label="Get a Quote" onClick={() => setMobileOpen(false)}>

@@ -18,8 +18,6 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import ServicesSection from "@/components/ServicesSection";
 import FAQSection from "@/components/FAQSection";
 import StickyMobileBar from "@/components/StickyMobileBar";
-import cleaningAction from "@/assets/cleaning-action.png";
-import vanHouse from "@/assets/van-house.png";
 
 const FunnelNav = () => (
   <nav className="bg-accent-yellow sticky top-0 z-50 shadow-sm" style={{ backgroundColor: 'hsl(36, 100%, 55%)' }}>
@@ -45,8 +43,8 @@ const FunnelAbout = () => (
     <div className="container max-w-7xl mx-auto">
       <div className="grid lg:grid-cols-2 gap-4 lg:gap-8 items-center">
         <div className="grid grid-cols-2 gap-2 lg:gap-3">
-          <img src={cleaningAction} alt="Ernest Steamers technician cleaning carpet" className="rounded-lg lg:rounded-xl border-2 border-primary-foreground/10 w-full h-32 sm:h-40 md:h-48 lg:h-64 object-cover shadow-xl" />
-          <img src={vanHouse} alt="Ernest Steamers van at customer home" className="rounded-lg lg:rounded-xl border-2 border-primary-foreground/10 w-full h-32 sm:h-40 md:h-48 lg:h-64 object-cover shadow-xl" />
+          <img src="/images/home/hero-768.webp" width={768} height={512} loading="lazy" decoding="async" alt="Ernest Steamers technician cleaning carpet" className="rounded-lg lg:rounded-xl border-2 border-primary-foreground/10 w-full h-32 sm:h-40 md:h-48 lg:h-64 object-cover shadow-xl" />
+          <img src="/images/home/van-768.webp" width={768} height={512} loading="lazy" decoding="async" alt="Ernest Steamers van at customer home" className="rounded-lg lg:rounded-xl border-2 border-primary-foreground/10 w-full h-32 sm:h-40 md:h-48 lg:h-64 object-cover shadow-xl" />
         </div>
         <div>
           <h2 className="font-heading font-bold text-xl lg:text-4xl text-primary-foreground mb-1.5 lg:mb-2">

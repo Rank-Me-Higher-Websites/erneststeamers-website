@@ -52,7 +52,8 @@ describe("services page", () => {
     expect(rugs?.querySelector("a[href='/blog/winter-salt-slush-carpet-care/']")?.textContent).toBe(
       "winter salt and slush",
     );
-    expect(rugs?.querySelectorAll("a[href^='/']")).toHaveLength(2);
+    expect(rugs?.querySelector("a[href='/services/area-rug-cleaning/']")).toBeTruthy();
+    expect(rugs?.querySelectorAll("a[href^='/']")).toHaveLength(3);
 
     const tile = document.getElementById("tile-grout");
     expect(tile?.querySelector("a[href='/blog/carpet-cleaning-tips-homeowners/']")?.textContent).toBe(

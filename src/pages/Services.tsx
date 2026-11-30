@@ -1,3 +1,4 @@
+import { serviceDetails } from "@/data/serviceDetails";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -120,50 +121,56 @@ const Services = () => {
           </p>
         </div>
 
-        {serviceBlocks.map((service, index) => (
-          <section
-            key={service.id}
-            id={service.id}
-            className={`scroll-mt-36 px-4 py-12 lg:py-16 ${index % 2 === 1 ? "bg-[hsl(210,40%,98%)]" : "bg-white"}`}
-          >
-            <article
-              aria-labelledby={`${service.id}-heading`}
-              tabIndex={-1}
-              className="mx-auto grid max-w-6xl items-center gap-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(216,60%,22%)] lg:grid-cols-2"
+        {serviceBlocks.map((service, index) => {
+          const detail = serviceDetails.find(item => item.id === service.id);
+          return (
+            <section
+              key={service.id}
+              id={service.id}
+              className={`scroll-mt-36 px-4 py-12 lg:py-16 ${index % 2 === 1 ? "bg-[hsl(210,40%,98%)]" : "bg-white"}`}
             >
-              <figure className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <ResponsiveImage
-                  name={service.image}
-                  alt={service.alt}
-                  sizes={SERVICES_CARPET_SIZES}
-                  className="aspect-[3/2] w-full rounded-2xl object-cover"
-                />
-              </figure>
-              <div className={index % 2 === 1 ? "lg:order-1" : ""}>
-                <h2 id={`${service.id}-heading`} className="font-heading text-3xl font-bold text-primary">
-                  {service.title}
-                </h2>
-                {service.startsAt ? (
-                  <StartsAtBadge className="mt-4" />
-                ) : (
-                  <p className="mt-4 text-base font-semibold text-primary">Request a quote</p>
-                )}
-                <ServiceCopy parts={service.body} />
-                <h3 className="mt-6 font-heading text-xl font-bold text-primary">What's included</h3>
-                <ul className={`${bodyText} mt-3 list-disc space-y-2 pl-5`}>
-                  {service.included.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <QuoteFormDialog defaultService={service.service}>
-                  <button type="button" className={`${buttonOrange} mt-6 w-full lg:w-auto`}>
-                    Get a quote for this service
-                  </button>
-                </QuoteFormDialog>
-              </div>
-            </article>
-          </section>
-        ))}
+              <article
+                aria-labelledby={`${service.id}-heading`}
+                tabIndex={-1}
+                className="mx-auto grid max-w-6xl items-center gap-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[hsl(216,60%,22%)] lg:grid-cols-2"
+              >
+                <figure className={index % 2 === 1 ? "lg:order-2" : ""}>
+                  <ResponsiveImage
+                    name={service.image}
+                    alt={service.alt}
+                    sizes={SERVICES_CARPET_SIZES}
+                    className="aspect-[3/2] w-full rounded-2xl object-cover"
+                  />
+                </figure>
+                <div className={index % 2 === 1 ? "lg:order-1" : ""}>
+                  <h2 id={`${service.id}-heading`} className="font-heading text-3xl font-bold text-primary">
+                    {service.title}
+                  </h2>
+                  {service.startsAt ? (
+                    <StartsAtBadge className="mt-4" />
+                  ) : (
+                    <p className="mt-4 text-base font-semibold text-primary">Request a quote</p>
+                  )}
+                  <ServiceCopy parts={service.body} />
+                  {detail && (
+                    <Link className={linkClass} to={detail.path}>{service.title} appointments and pricing</Link>
+                  )}
+                  <h3 className="mt-6 font-heading text-xl font-bold text-primary">What's included</h3>
+                  <ul className={`${bodyText} mt-3 list-disc space-y-2 pl-5`}>
+                    {service.included.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                  <QuoteFormDialog defaultService={service.service}>
+                    <button type="button" className={`${buttonOrange} mt-6 w-full lg:w-auto`}>
+                      Get a quote for this service
+                    </button>
+                  </QuoteFormDialog>
+                </div>
+              </article>
+            </section>
+          );
+        })}
 
         <HowItWorks />
 

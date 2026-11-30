@@ -1,3 +1,4 @@
+import { serviceDestination } from "@/data/serviceDetails";
 import { describe, expect, it } from "vitest";
 import { SERVICE_OPTIONS } from "@/components/QuoteForm";
 import { partsText, serviceBlocks, serviceFaqs } from "@/data/servicesPage";
@@ -45,7 +46,7 @@ describe("services SEO", () => {
     for (const service of services) {
       const source = serviceBlocks.find((block) => block.service === service.name);
       expect(service.description).toBe(partsText(source!.body));
-      expect(service.url).toBe(`https://erneststeamers.com/services/#${source!.id}`);
+      expect(service.url).toBe(`https://erneststeamers.com${serviceDestination(source!.id)}`);
       if (source?.startsAt) {
         const offers = service.offers as { description: string; price?: string };
         expect(offers.description).toBe("Starts at $99");

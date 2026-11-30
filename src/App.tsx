@@ -1,3 +1,4 @@
+import { recordLeadEvent } from "@/lib/leadEvents";
 import { useEffect, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
@@ -6,6 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Seo from "@/components/Seo";
 import Index from "./pages/Index.tsx";
+import ServiceDetail from "./pages/ServiceDetail";
 import Services from "./pages/Services.tsx";
 import ServiceAreas from "./pages/ServiceAreas.tsx";
 import About from "./pages/About.tsx";
@@ -38,6 +40,7 @@ export function AppRoutes() {
       <Seo />
       <Routes>
         <Route path="/" element={<Index />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/services" element={<Services />} />
         <Route path="/service-areas" element={<ServiceAreas />} />
         <Route path="/about" element={<About />} />
@@ -53,6 +56,15 @@ export function AppRoutes() {
 }
 
 export function AppProviders({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    function onClick(event: MouseEvent) {
+      if (event.target instanceof Element && event.target.closest('a[href^="tel:"]')) {
+        recordLeadEvent("click_to_call");
+      }
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

@@ -1,5 +1,4 @@
 import { Home, Sofa, Layers, Building2, Grid3X3 } from "lucide-react";
-import vanHouse from "@/assets/van-house.png";
 
 const services = [
   {
@@ -36,7 +35,7 @@ const ServicesSection = () => {
         <div className="grid lg:grid-cols-[1fr_2fr] gap-3 lg:gap-6 items-stretch">
           <div className="rounded-lg lg:rounded-xl overflow-hidden border-2 border-muted-foreground/40 shadow-sm">
             <img
-              src={vanHouse}
+              src="/images/home/van-768.webp" width={768} height={512} loading="lazy" decoding="async"
               alt="Ernest Steamers service van"
               className="w-full h-40 sm:h-48 lg:h-full lg:min-h-0 object-cover"
             />

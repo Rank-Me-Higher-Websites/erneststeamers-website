@@ -465,7 +465,7 @@ We use truck-mounted hot water extraction. Our technicians run the equipment. Ca
     date: "2026-01-28",
     topic: "Upholstery",
     author: "Ernest Steamers",
-    serviceHref: "/services/#upholstery",
+    serviceHref: "/services/upholstery-cleaning/",
     serviceLabel: "Upholstery cleaning",
     serviceValue: "Upholstery Cleaning",
     content: `## Your Furniture Is Dirtier Than You Think

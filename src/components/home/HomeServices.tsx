@@ -1,3 +1,4 @@
+import { serviceDestination } from "@/data/serviceDetails";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ResponsiveImage from "@/components/home/ResponsiveImage";
@@ -23,7 +24,7 @@ export default function HomeServices() {
         {serviceBlocks.map(({ id, nav, title, image, alt, service }, index) => (
           <li key={id} className={index < 3 ? "sample-feature" : "sample-extra"}>
             <article className="material-sample">
-              <Link to={`/services/#${id}`} aria-label={`Explore ${title.toLowerCase()}`} className="sample-link">
+              <Link to={serviceDestination(id)} aria-label={`Explore ${title.toLowerCase()}`} className="sample-link">
                 <div className="sample-image">
                   <ResponsiveImage name={image} alt={alt} sizes={index < 3 ? "(min-width: 768px) 360px, 96px" : "76px"} />
                 </div>

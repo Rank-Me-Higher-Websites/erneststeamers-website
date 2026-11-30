@@ -1,3 +1,4 @@
+import { serviceDetails, serviceDestination } from "@/data/serviceDetails";
 import { blogPosts, getPostBySlug } from "@/data/blogPosts";
 import { partsText, serviceBlocks, serviceFaqs } from "@/data/servicesPage";
 import { BLOG_FEATURED_SIZES, BLOG_HERO_SIZES, blogImageSrc, blogPreload } from "@/lib/blogImages";
@@ -277,7 +278,7 @@ function serviceNodes(canonical: string) {
       "@id": `${canonical}#${service.id}`,
       name: service.service,
       serviceType: service.service,
-      url: `${canonical}#${service.id}`,
+      url: SITE + serviceDestination(service.id),
       description: partsText(service.body),
       provider: { "@id": MAIN_BUSINESS_ID },
     };
@@ -329,6 +330,25 @@ function notFound(path: string): SeoMeta {
 
 export function getSeo(pathname: string): SeoMeta {
   const path = normalizePath(pathname);
+  const detail = serviceDetails.find(item => normalizePath(item.path) === path);
+  if (detail) {
+    const canonical = absoluteRoute(path);
+    const service = serviceBlocks.find(item => item.id === detail.id)!;
+    return {
+      title: detail.title, description: detail.description, canonical,
+      robots: "index, follow", ogType: "website",
+      jsonLd: [graph([
+        pageNode({ ...detail, canonical }),
+        breadcrumbNode([
+          { name: "Home", item: SITE + "/" },
+          { name: "Services", item: absoluteRoute("/services") },
+          { name: service.title, item: canonical },
+        ]),
+        { "@type": "Service", "@id": absoluteRoute("/services") + "#" + service.id,
+          name: service.title, url: canonical, description: detail.intro, provider: { "@id": MAIN_BUSINESS_ID } },
+      ])],
+    };
+  }
   const blogSlug = path.match(/^\/blog\/([^/]+)$/);
   if (blogSlug) {
     const post = getPostBySlug(decodeURIComponent(blogSlug[1]));
@@ -468,6 +488,7 @@ export function getPrerenderPaths(): string[] {
   return [
     "/",
     "/services",
+    ...serviceDetails.map(item => item.path),
     "/service-areas",
     "/about",
     "/contact",

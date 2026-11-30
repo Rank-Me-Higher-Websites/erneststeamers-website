@@ -1,6 +1,4 @@
 import { CheckCircle } from "lucide-react";
-import equipment from "@/assets/equipment.png";
-import vanCloseup from "@/assets/van-closeup.png";
 import QuoteFormDialog from "@/components/QuoteFormDialog";
 
 const reasons = [
@@ -42,13 +40,13 @@ const WhyChooseUs = () => {
 
           <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 lg:gap-3">
             <img
-              src={equipment}
+              src="/images/home/equipment-768.webp" width={768} height={512} loading="lazy" decoding="async"
               alt="Ernest Steamers professional equipment"
               className="rounded-lg lg:rounded-xl border-2 lg:border-4 border-primary-foreground/20 w-full h-32 sm:h-40 lg:h-64 object-cover"
             />
             <img
-              src={vanCloseup}
-              alt="Ernest Steamers van close-up"
+              src="/images/home/van-setup-768.webp" width={768} height={512} loading="lazy" decoding="async"
+              alt="Technician setting up cleaning equipment in the van"
               className="rounded-lg lg:rounded-xl border-2 lg:border-4 border-primary-foreground/20 w-full h-32 sm:h-40 lg:h-64 object-cover"
             />
           </div>
