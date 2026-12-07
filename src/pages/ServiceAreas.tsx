@@ -27,8 +27,8 @@ const AREA_WIDTHS = [480, 768] as const;
 
 const serviceLinks = [
   { label: "Carpet cleaning", href: "/services/#carpet" },
-  { label: "Upholstery cleaning", href: "/services/#upholstery" },
-  { label: "Area rug cleaning", href: "/services/#rugs" },
+  { label: "Upholstery cleaning", href: "/services/upholstery-cleaning/" },
+  { label: "Area rug cleaning", href: "/services/area-rug-cleaning/" },
   { label: "Tile and grout cleaning", href: "/services/#tile-grout" },
   { label: "Commercial carpet cleaning", href: "/services/#commercial" },
 ] as const;

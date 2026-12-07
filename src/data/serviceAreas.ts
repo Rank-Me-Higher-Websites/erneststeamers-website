@@ -83,7 +83,7 @@ export const serviceRegions: readonly ServiceRegion[] = [
     alt: "Aerial view of houses along a beach beside a large lake",
     access:
       "Evanston stops are more often a courtyard building or a shared lot. Houses in Winnetka, Glencoe, Highland Park, and Lake Forest commonly sit back from the street, on a ravine lot or a circular drive, so hose length and a place for the van decide whether the visit fits. Sidewalk salt and lake-effect slush land on entry rugs and in the first room past the door. Put a gate code or the lot name on the quote with the address.",
-    serviceHref: "/services/#rugs",
+    serviceHref: "/services/area-rug-cleaning/",
     serviceLabel: "On-site area rug cleaning",
     towns: [
       "Northbrook",

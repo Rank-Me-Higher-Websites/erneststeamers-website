@@ -94,7 +94,7 @@ describe("blog SEO", () => {
       expect(serialized).toContain('"@type":"BreadcrumbList"');
       expect(serialized).toContain(`"headline":${JSON.stringify(post.title)}`);
       expect(serialized).toContain(`"datePublished":"${post.date}"`);
-      expect(serialized).toContain(`"dateModified":"${post.date}"`);
+      expect(serialized).toContain(`"dateModified":"${post.updatedDate ?? post.date}"`);
       expect(serialized).toContain('"@type":"Organization"');
       expect(serialized).not.toContain("Person");
 

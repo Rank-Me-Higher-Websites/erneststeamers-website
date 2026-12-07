@@ -46,7 +46,7 @@ export const serviceBlocks: ServiceBlock[] = [
         href: "/blog/steam-cleaning-vs-dry-cleaning-carpet/",
       },
       { text: ". If the room also has a loose rug, see " },
-      { text: "area rug cleaning", href: "/services/#rugs" },
+      { text: "area rug cleaning", href: "/services/area-rug-cleaning/" },
       { text: " and include its size in the quote request." },
     ],
     included: [

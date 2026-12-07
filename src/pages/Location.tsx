@@ -13,6 +13,7 @@ import HowItWorks from "@/components/home/HowItWorks";
 import ResponsiveImage from "@/components/home/ResponsiveImage";
 import { bodyText, buttonOrange, buttonOutline, focusRing, sectionTitle } from "@/components/home/ui";
 import { SERVICES_CARPET_SIZES } from "@/lib/homeImages";
+import { serviceDestination } from "@/data/serviceDetails";
 import { serviceBlocks } from "@/data/servicesPage";
 import { franklinNearbyLabels, franklinParkFaqs, franklinParkParagraphs } from "@/data/franklinParkPage";
 import { formatAddress, getOfficeBySlug, mapsDirectionsHref, mapsEmbedSrc } from "@/data/locations";
@@ -220,7 +221,7 @@ const LocationPage = () => {
                   key={service.id}
                   title={service.title}
                   description={serviceBlurbs[service.id]}
-                  href={`/services/#${service.id}`}
+                  href={serviceDestination(service.id)}
                   image={service.image}
                   alt={service.alt}
                   service={service.service}

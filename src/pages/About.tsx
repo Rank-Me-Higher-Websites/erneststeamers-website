@@ -16,8 +16,8 @@ const linkClass = `font-semibold text-primary underline decoration-[hsl(216,60%,
 
 const services = [
   { label: "Carpet Cleaning", href: "/services/#carpet", startsAt: true },
-  { label: "Upholstery Cleaning", href: "/services/#upholstery" },
-  { label: "Area Rug Cleaning", href: "/services/#rugs" },
+  { label: "Upholstery Cleaning", href: "/services/upholstery-cleaning/" },
+  { label: "Area Rug Cleaning", href: "/services/area-rug-cleaning/" },
   { label: "Tile & Grout Cleaning", href: "/services/#tile-grout" },
   { label: "Commercial Carpet Cleaning", href: "/services/#commercial" },
 ];

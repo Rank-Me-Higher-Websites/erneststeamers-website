@@ -249,7 +249,7 @@ function articleNode(
     description: post.metaDescription,
     image: `${SITE}${blogImageSrc(post.image)}`,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updatedDate ?? post.date,
     author: { "@type": "Organization", name: NAP.name, url: `${SITE}/` },
     publisher: { "@id": MAIN_BUSINESS_ID },
     mainEntityOfPage: canonical,

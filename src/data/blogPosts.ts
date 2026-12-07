@@ -14,6 +14,7 @@ export interface BlogPost {
   image: BlogImageName;
   imageAlt: string;
   date: string;
+  updatedDate?: string;
   topic: BlogTopic;
   author: string;
   serviceHref: string;
@@ -173,6 +174,7 @@ Send the rooms, the floor size, and the condition of the grout through the [cont
     image: "carpet-tips",
     imageAlt: "Beige living room carpet in a before-and-after split, with a cleaning wand visible",
     date: "2026-11-06",
+    updatedDate: "2026-12-06",
     topic: "Carpets",
     author: "Ernest Steamers",
     serviceHref: "/services/#carpet",
@@ -226,6 +228,8 @@ Work while the slush is still wet, and keep any water you add to a minimum. The 
 Repeat the dry blot after the next storm. Salt builds through the season. One wipe does not clear a winter of foot traffic. If you want a spot cleaner between visits, ask what to use and name the fiber if you know it.
 
 ## When to call for a professional steam clean
+
+For a loose hallway runner or entry rug, measure its length and width and tell us where the salt collected. Those details help us quote [in-home area rug cleaning](/services/area-rug-cleaning/).
 
 Call when the entry still feels gritty after you vacuum, when a white film keeps coming back, or when slush soaked a path past the mat. Also call if a boot tray overflowed, a melted snow pile sat on the carpet, or a home rinse left the area squishy.
 
@@ -367,7 +371,7 @@ Between professional cleanings, here's how to minimize pet-related carpet damage
 
 If pet accidents have marked the carpet, tell us the rooms and the condition when you request a quote for [carpet cleaning](/services/#carpet). Our technicians clean the areas you list.
 
-If the affected item is a rug rather than wall-to-wall carpet, see our [on-site area rug cleaning](/services/#rugs) details before requesting a quote.
+If the affected item is a rug rather than wall-to-wall carpet, see our [on-site area rug cleaning](/services/area-rug-cleaning/) details before requesting a quote.
 
 **Ernest Steamers serves pet owners across Chicago, Naperville, Arlington Heights, Evanston, Orland Park, and all surrounding suburbs.** Call [${PHONE_DISPLAY}](${phoneTelHref()}) for a free estimate.`,
   },
@@ -497,7 +501,7 @@ Hot water extraction reaches soil in the fabric that regular vacuuming can leave
 
 ## How Professional Upholstery Cleaning Works
 
-At Ernest Steamers, our [upholstery cleaning](/services/#upholstery) process includes:
+At Ernest Steamers, our [upholstery cleaning](/services/upholstery-cleaning/) process includes:
 
 1. **Fabric assessment** — We identify your fabric type and select the appropriate cleaning method and products.
 2. **Pre-treatment** — Stains and high-soil areas are pre-treated before the extraction pass.

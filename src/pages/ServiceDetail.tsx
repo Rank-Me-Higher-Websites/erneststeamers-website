@@ -33,8 +33,11 @@ export default function ServiceDetail() {
                 <CallButton className={buttonOutline} />
               </div>
             </div>
-            <figure className="mast-photo">
-              <ResponsiveImage name={service.image} alt={service.alt} sizes="(min-width: 900px) 500px, 100vw" priority />
+            <figure>
+              <div className="mast-photo">
+                <ResponsiveImage name={service.image} alt={service.alt} sizes="(min-width: 900px) 500px, 100vw" priority />
+              </div>
+              <figcaption className="mt-2 border-l-2 border-accent pl-3 text-sm leading-relaxed">{detail.jobCaption}</figcaption>
             </figure>
           </div>
         </section>

@@ -26,10 +26,10 @@ const quickLinks = [
 
 const serviceLinks = [
   { label: "Carpet Cleaning", path: "/services/#carpet" },
-  { label: "Upholstery Cleaning", path: "/services/#upholstery" },
+  { label: "Upholstery Cleaning", path: "/services/upholstery-cleaning/" },
   { label: "Tile & Grout Cleaning", path: "/services/#tile-grout" },
   { label: "Commercial Carpet Cleaning", path: "/services/#commercial" },
-  { label: "Area Rug Cleaning", path: "/services/#rugs" },
+  { label: "Area Rug Cleaning", path: "/services/area-rug-cleaning/" },
   { label: "Pet Stain/Odor Removal", path: "/blog/remove-pet-stains-odors/" },
 ];
 

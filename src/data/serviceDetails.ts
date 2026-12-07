@@ -6,6 +6,7 @@ export const serviceDetails = [
     description: "Request an in-home sofa, sectional or chair cleaning quote from our Franklin Park crew. Tell us which pieces need cleaning and where they are located.",
     heading: "Upholstery cleaning in Chicago and the suburbs",
     intro: "A three-seat sofa and a pair of armchairs are different jobs. Tell us which pieces you want cleaned so we can price the visit around your furniture.",
+    jobCaption: "On this sofa, the technician uses a hand tool to clean the seat cushion right up to the seam.",
     section: "What to tell us about your furniture",
     tips: [
       ["List the pieces", "Count each sofa, sectional, ottoman or chair. For a sectional, describe the layout so the crew understands how much seating is involved."],
@@ -23,6 +24,7 @@ export const serviceDetails = [
     description: "Need a living-room rug or hallway runner cleaned at home? Get an area rug cleaning quote by size and condition in Chicago and the surrounding suburbs.",
     heading: "In-home area rug cleaning in Chicago and the suburbs",
     intro: "A runner by the door picks up a different kind of soil from a rug under a dining table. We clean area rugs on site. Describe each rug and where it sits when you request a visit.",
+    jobCaption: "A rotary brush works across the patterned field of this rug. If you have a similar rug, include its dimensions and any care label when you ask for a quote.",
     section: "How to prepare a rug quote",
     tips: [
       ["Measure each rug", "Give the approximate length and width, including long hallway runners. List each rug separately so we can distinguish them in the quote."],

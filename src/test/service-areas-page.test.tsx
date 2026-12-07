@@ -178,8 +178,8 @@ describe("service areas page", () => {
 
     expect(container.querySelector("a[href='/services/']")).toBeTruthy();
     expect(main?.querySelector("a[href='/services/#carpet']")).toBeTruthy();
-    expect(main?.querySelector("a[href='/services/#upholstery']")).toBeTruthy();
-    expect(main?.querySelector("a[href='/services/#rugs']")).toBeTruthy();
+    expect(main?.querySelector("a[href='/services/upholstery-cleaning/']")).toBeTruthy();
+    expect(main?.querySelector("a[href='/services/area-rug-cleaning/']")).toBeTruthy();
     expect(main?.querySelector("a[href='/services/#tile-grout']")).toBeTruthy();
     expect(main?.querySelector("a[href='/services/#commercial']")).toBeTruthy();
     expect(container.querySelector("a[href='/blog/']")).toBeTruthy();

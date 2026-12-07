@@ -78,7 +78,7 @@ describe("blog index", () => {
       expect(topics?.querySelector(`a[href="/blog/${post.slug}/"]`)).toBeTruthy();
     }
     expect(topics?.querySelector("a[href='/services/#carpet']")).toBeTruthy();
-    expect(topics?.querySelector("a[href='/services/#upholstery']")).toBeTruthy();
+    expect(topics?.querySelector("a[href='/services/upholstery-cleaning/']")).toBeTruthy();
     expect(topics?.querySelector("a[href='/services/#commercial']")).toBeTruthy();
     const topicWords = words(topics?.textContent ?? "");
     expect(topicWords.length).toBeGreaterThanOrEqual(80);
@@ -214,7 +214,7 @@ describe("blog post", () => {
     const upholstery = renderPost("upholstery-cleaning-benefits");
     expect(upholstery.container.textContent).toContain("Quality upholstery is a real investment.");
     expect(upholstery.container.textContent).not.toContain("$1,000");
-    expect(upholstery.container.querySelector('a[href="/services/#upholstery"]')).toBeTruthy();
+    expect(upholstery.container.querySelector('a[href="/services/upholstery-cleaning/"]')).toBeTruthy();
   });
 
   it("renders Dry time varies as a link on the built steam-vs-dry page", () => {

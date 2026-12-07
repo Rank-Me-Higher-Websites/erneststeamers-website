@@ -30,10 +30,10 @@ describe("home page", () => {
     expect(container.querySelector('footer a[href="/blog/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/about/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/services/#carpet"]')).toBeTruthy();
-    expect(container.querySelector('footer a[href="/services/#upholstery"]')).toBeTruthy();
+    expect(container.querySelector('footer a[href="/services/upholstery-cleaning/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/services/#tile-grout"]')?.textContent).toContain("Tile & Grout Cleaning");
     expect(container.querySelector('footer a[href="/services/#commercial"]')).toBeTruthy();
-    expect(container.querySelector('footer a[href="/services/#rugs"]')).toBeTruthy();
+    expect(container.querySelector('footer a[href="/services/area-rug-cleaning/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/blog/remove-pet-stains-odors/"]')?.textContent).toContain(
       "Pet Stain/Odor Removal",
     );

@@ -79,8 +79,8 @@ const Blog = () => {
             <div id="blog-intro" className={`${bodyText} mt-4 max-w-3xl space-y-4`}>
               <p>
                 These guides cover practical <TextLink to="/services/#carpet">carpet</TextLink>,{" "}
-                <TextLink to="/services/#rugs">rug</TextLink>, and{" "}
-                <TextLink to="/services/#upholstery">upholstery</TextLink> care for homes and businesses in the Chicago
+                <TextLink to="/services/area-rug-cleaning/">rug</TextLink>, and{" "}
+                <TextLink to="/services/upholstery-cleaning/">upholstery</TextLink> care for homes and businesses in the Chicago
                 western suburbs. They take the jobs people describe on a quote: everyday care, pet stains, winter salt
                 and slush, steam and dry cleaning, sofas, allergies, and shop carpet.
               </p>
@@ -160,7 +160,7 @@ const Blog = () => {
                   <p className={`${bodyText} mt-2`}>
                     The <TextLink to="/blog/upholstery-cleaning-benefits/">sofa and chair guide</TextLink> covers what
                     fabric holds between cleanings. The service page is{" "}
-                    <TextLink to="/services/#upholstery">upholstery cleaning</TextLink>.
+                    <TextLink to="/services/upholstery-cleaning/">upholstery cleaning</TextLink>.
                   </p>
                 </div>
                 <div>

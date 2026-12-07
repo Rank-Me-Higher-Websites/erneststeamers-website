@@ -87,6 +87,7 @@ const BlogPost = () => {
             <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted-foreground">
               <span className="font-semibold uppercase tracking-wide text-[hsl(216,60%,22%)]">{post.topic}</span>
               <time dateTime={post.date}>{formatPostDate(post.date)}</time>
+              {post.updatedDate && <span>Updated <time dateTime={post.updatedDate}>{formatPostDate(post.updatedDate)}</time></span>}
               <span>{minutes} min read</span>
               <span>By {post.author}</span>
             </p>
