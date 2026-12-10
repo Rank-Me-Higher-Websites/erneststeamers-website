@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "erneststeamers-website",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "vars": {
+    "CANONICAL_HOST": "erneststeamers.com",
+    "ALIAS_HOSTS": "www.erneststeamers.com"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  "observability": { "enabled": true },
+  "routes": [
+    { "pattern": "erneststeamers.com/*", "zone_name": "cdlagency.com" },
+    { "pattern": "www.erneststeamers.com/*", "zone_name": "cdlagency.com" }
+  ]
+}
