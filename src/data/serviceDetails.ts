@@ -104,7 +104,7 @@ export const serviceDetails = [
   {
     id: "commercial",
     path: "/services/commercial-carpet-cleaning/",
-    title: "Commercial Carpet Cleaning in Chicago | Ernest Steamers",
+    title: "Commercial Carpet Cleaning in Chicago & Suburbs | Ernest Steamers",
     description: "Commercial carpet cleaning for offices, lobbies and business spaces in Chicago and the suburbs. Hot-water extraction quoted by space and condition from our Franklin Park crew.",
     heading: "Commercial carpet cleaning in Chicago and the suburbs",
     intro: "Commercial carpet cleaning is for offices, lobbies and other business spaces in Chicago and the suburbs. Our technicians clean the carpeted areas you list with hot-water extraction, the same method we use in homes, and walk the finished work through with you before we leave. Clean carpet in entryways and work areas keeps the space presentable for customers and staff.",
