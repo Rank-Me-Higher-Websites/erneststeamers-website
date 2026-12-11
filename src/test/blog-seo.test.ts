@@ -3,32 +3,32 @@ import { blogPosts } from "@/data/blogPosts";
 import { getSeo } from "@/seo";
 
 const currentTitles: Record<string, string> = {
-  "how-long-carpet-takes-to-dry-after-steam-cleaning": "How Long Carpet Takes to Dry | Ernest Steamers",
+  "how-long-carpet-takes-to-dry-after-steam-cleaning": "How Long Carpet Takes to Dry After Steam | Ernest Steamers",
   "how-often-clean-tile-grout": "How Often to Clean Tile and Grout | Ernest Steamers",
   "winter-salt-slush-carpet-care": "Winter Salt and Slush on Carpet | Ernest Steamers",
   "carpet-cleaning-tips-homeowners": "Carpet Cleaning Tips for Homeowners | Ernest Steamers",
   "remove-pet-stains-odors": "How to Remove Pet Stains & Odors for Good | Ernest Steamers",
   "steam-cleaning-vs-dry-cleaning-carpet": "Steam Cleaning vs. Dry Cleaning Carpet | Ernest Steamers",
-  "upholstery-cleaning-benefits": "Upholstery Cleaning Benefits | Ernest Steamers",
+  "upholstery-cleaning-benefits": "Upholstery Cleaning Benefits in Chicago | Ernest Steamers",
   "carpet-cleaning-allergies-indoor-air-quality": "How Carpet Cleaning Reduces Allergies | Ernest Steamers",
-  "commercial-carpet-cleaning-business": "Commercial Carpet Cleaning | Ernest Steamers",
+  "commercial-carpet-cleaning-business": "Commercial Carpet Cleaning in Chicago | Ernest Steamers",
 };
 
 describe("blog SEO", () => {
-  it("keeps the index title and uses Blog plus Article schema without ratings", () => {
+  it("keeps the index title and uses Blog plus BlogPosting schema with verified GBP rating", () => {
     const seo = getSeo("/blog/");
     expect(seo.title).toBe("Carpet Care Guides for Chicago Homes | Ernest Steamers");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(155);
-    expect(seo.description).toContain("(630) 403-0180");
+    expect(seo.description).toContain("(630) 830-9867");
     expect(seo.canonical).toBe("https://erneststeamers.com/blog/");
     expect(seo.image).toBe("https://erneststeamers.com/images/blog/carpet-tips.jpg");
 
     const serialized = JSON.stringify(seo.jsonLd);
-    expect(serialized).not.toMatch(/aggregateRating|reviewCount|ratingValue|BlogPosting|"Review"/);
+    expect(serialized).not.toMatch(/"Review"/);
     expect(serialized).toContain('"@type":"Blog"');
-    expect(serialized).toContain('"@type":"Article"');
+    expect(serialized).toContain('"@type":"BlogPosting"');
     expect(serialized).toContain('"@type":"BreadcrumbList"');
     for (const post of blogPosts) {
       expect(serialized).toContain(post.title);
@@ -42,25 +42,25 @@ describe("blog SEO", () => {
     expect(main?.["@id"]).toBe("https://erneststeamers.com/#business");
     expect(address.streetAddress).toBe("10549 Crown Rd #4");
     expect(address.postalCode).toBe("60131");
-    expect(main?.telephone).toBe("+1-630-403-0180");
+    expect(main?.telephone).toBe("+1-630-830-9867");
     expect(serialized).not.toMatch(/branchOf|Hummingbird|60103/);
   });
 
-  it("keeps each post title at 60 characters or fewer and emits Article schema", () => {
+  it("keeps each post title at 60 characters or fewer and emits BlogPosting schema", () => {
     for (const post of blogPosts) {
       const seo = getSeo(`/blog/${post.slug}/`);
       expect(seo.title).toBe(currentTitles[post.slug]);
       expect(seo.title.length).toBeLessThanOrEqual(60);
       expect(seo.description.length).toBeGreaterThanOrEqual(120);
       expect(seo.description.length).toBeLessThanOrEqual(155);
-      expect(seo.description).toContain("(630) 403-0180");
+      expect(seo.description).toContain("(630) 830-9867");
       expect(seo.canonical).toBe(`https://erneststeamers.com/blog/${post.slug}/`);
       expect(seo.ogType).toBe("article");
       expect(seo.image).toBe(`https://erneststeamers.com/images/blog/${post.image}.jpg`);
 
       const serialized = JSON.stringify(seo.jsonLd);
       const block = seo.jsonLd[0] as { "@graph": Array<Record<string, unknown>> };
-      expect(serialized).not.toMatch(/aggregateRating|reviewCount|ratingValue|"Review"/);
+      expect(serialized).not.toMatch(/"Review"/);
       if (post.slug === "winter-salt-slush-carpet-care") {
         expect(serialized).toContain('"@type":"BlogPosting"');
         expect(serialized).toContain('"@type":"FAQPage"');
@@ -87,9 +87,9 @@ describe("blog SEO", () => {
         expect(faq.mainEntity.map((item) => item.name)).toEqual(post.faqs?.map((item) => item.q));
         expect(faq.mainEntity.map((item) => item.acceptedAnswer.text)).toEqual(post.faqs?.map((item) => item.a));
       } else {
-        expect(serialized).not.toContain("BlogPosting");
+        expect(serialized).toContain('"@type":"BlogPosting"');
         expect(serialized).not.toContain("FAQPage");
-        expect(serialized).toContain('"@type":"Article"');
+        expect(serialized).not.toContain('"@type":"Article"');
       }
       expect(serialized).toContain('"@type":"BreadcrumbList"');
       expect(serialized).toContain(`"headline":${JSON.stringify(post.title)}`);

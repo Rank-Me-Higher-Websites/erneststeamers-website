@@ -61,7 +61,7 @@ describe("franchise link in the existing navigation", () => {
 
     expect(document.body.textContent).not.toContain("(800)");
     expect(document.body.innerHTML).not.toContain("tel:+18002706228");
-    expect(screen.getAllByRole("link", { name: /\(630\) 403-0180/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("link", { name: /\(630\) 830-9867/ }).length).toBeGreaterThan(0);
 
     const desktop = screen.getByTestId("primary-nav");
     expect(desktop.className).toContain("hidden");

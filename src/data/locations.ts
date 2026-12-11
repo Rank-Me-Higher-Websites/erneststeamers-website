@@ -13,10 +13,12 @@
  */
 
 /**
- * Call-tracking number. Display text, tel: links, and LocalBusiness
- * telephone are all derived from this one national number.
+ * GBP Telnyx call-tracking number (the phone on the verified Google
+ * Business Profile; routes to Ernest's real number). Display text, tel:
+ * links, and LocalBusiness telephone are all derived from this number.
+ * GBP is the source of truth for phone, hours, rating and links.
  */
-const TRACKING_NATIONAL = "6304030180";
+const TRACKING_NATIONAL = "6308309867";
 const trackingArea = TRACKING_NATIONAL.slice(0, 3);
 const trackingPrefix = TRACKING_NATIONAL.slice(3, 6);
 const trackingLine = TRACKING_NATIONAL.slice(6);
@@ -25,10 +27,10 @@ export const PHONE_DISPLAY = `(${trackingArea}) ${trackingPrefix}-${trackingLine
 export const PHONE_SCHEMA = `+1-${trackingArea}-${trackingPrefix}-${trackingLine}`;
 
 /**
- * Direct office line. The footer may list it as an alternate.
+ * Direct line. The footer lists it labeled as the direct line only.
  * It is not a click-to-call target and not the schema telephone.
  */
-export const PHONE_ALT_DISPLAY = "630-830-9867";
+export const PHONE_ALT_DISPLAY = "630-403-0180";
 export const EMAIL = "info@erneststeamers.com";
 
 /**
@@ -37,20 +39,20 @@ export const EMAIL = "info@erneststeamers.com";
  */
 export const BUSINESS_HOURS = [
   {
-    label: "Monday–Friday",
-    hours: "7:00 AM–9:00 PM",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    label: "Monday–Sunday",
+    hours: "7:00 AM–7:00 PM",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     opens: "07:00",
-    closes: "21:00",
-  },
-  {
-    label: "Saturday–Sunday",
-    hours: "7:00 AM–5:00 PM",
-    dayOfWeek: ["Saturday", "Sunday"],
-    opens: "07:00",
-    closes: "17:00",
+    closes: "19:00",
   },
 ] as const;
+
+/** Verified Google Business Profile (source of truth, checked 2026-12-11). */
+export const GOOGLE_BUSINESS_URL = "https://g.page/r/CUT36SToZsg0EBM";
+export const GOOGLE_REVIEWS_URL = "https://g.page/r/CUT36SToZsg0EBM/review";
+export const GOOGLE_MAPS_URL = "https://www.google.com/maps?cid=3803403032552142660";
+export const BUSINESS_GEO = { latitude: 41.9318946, longitude: -87.8893348 } as const;
+export const BUSINESS_RATING = { ratingValue: "5.0", reviewCount: "3" } as const;
 
 export const PRIMARY_LOCATION = {
   id: "franklin-park",
@@ -132,7 +134,7 @@ export const FRANKLIN_PARK_PAGE = {
   ...PRIMARY_LOCATION,
   title: "Carpet Cleaning in Franklin Park, IL | Ernest Steamers",
   description: `Carpet, rug, and upholstery steam cleaning at the Ernest Steamers office, 10549 Crown Rd #4, Franklin Park, IL 60131. Serving Franklin Park and nearby suburbs. Call ${PHONE_DISPLAY}.`,
-  metaDescription: `Carpet, rug and upholstery steam cleaning from our Franklin Park office, 10549 Crown Rd #4. Call ${PHONE_DISPLAY} for a quote.`,
+  metaDescription: `Carpet, rug and upholstery steam cleaning from our Franklin Park office, 10549 Crown Rd #4, serving Chicago and suburbs. Call ${PHONE_DISPLAY}.`,
   intro: "Carpet, rug, and upholstery steam cleaning for Franklin Park and nearby suburbs.",
   details:
     "The Franklin Park office provides carpet, rug, and upholstery steam cleaning for homes and businesses.",
@@ -172,7 +174,8 @@ export function mapsDirectionsHref(location: {
   region: string;
   postalCode: string;
 }) {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(formatAddress(location))}`;
+  void location;
+  return GOOGLE_MAPS_URL;
 }
 
 export function phoneTelHref(phoneSchema: string = PHONE_SCHEMA) {

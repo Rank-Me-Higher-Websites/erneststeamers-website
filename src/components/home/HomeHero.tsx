@@ -12,8 +12,8 @@ export default function HomeHero() {
     <section className="clean-hero">
       <div className="hero-copy">
         <a className="hero-location" href="/service-areas/"><MapPin size={15} />Serving Chicago &amp; the suburbs</a>
-        <h1>Carpet cleaning for <em>lived-in</em> homes.</h1>
-        <p>From the hallway runner to the family sofa, our Franklin Park crew steam cleans carpet, area rugs and upholstery. Carpet cleaning starts at <strong>$99.</strong></p>
+        <h1>Carpet cleaning in Chicago &amp; suburbs for <em>lived-in</em> homes.</h1>
+        <p>From the hallway runner to the family sofa, our Franklin Park crew steam cleans carpet, area rugs, upholstery, tile and grout, and commercial carpet across Chicago and the suburbs. Carpet cleaning starts at <strong>$99.</strong> We are open Monday–Sunday, 7:00 AM–7:00 PM.</p>
         <QuoteFormDialog>
           <button type="button" className="book-clean">Request a cleaning <ArrowUpRight size={20} /></button>
         </QuoteFormDialog>

@@ -15,12 +15,12 @@ describe("home page", () => {
     );
 
     const headings = [...container.querySelectorAll("h1")].map((node) => node.textContent);
-    expect(headings).toEqual(["Carpet cleaning for lived-in homes."]);
+    expect(headings).toEqual(["Carpet cleaning in Chicago & suburbs for lived-in homes."]);
 
     const text = container.textContent ?? "";
     expect(text).toContain("Starts at $99");
     expect(text).toContain("Our technicians");
-    expect(text).toContain("(630) 403-0180");
+    expect(text).toContain("(630) 830-9867");
     expect(text).not.toContain("1018 Hummingbird Way");
     expect(text).not.toContain("60103");
     expect(text).toContain("10549 Crown Rd #4");
@@ -29,12 +29,12 @@ describe("home page", () => {
     expect(text).not.toMatch(/5\.0|4\.9|500\+|BBB|IICRC|★★★★★|Marcus T\.|Sarah K\.|David R\.|Alanas/);
     expect(container.querySelector('footer a[href="/blog/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/about/"]')).toBeTruthy();
-    expect(container.querySelector('footer a[href="/services/#carpet"]')).toBeTruthy();
+    expect(container.querySelector('footer a[href="/services/carpet-cleaning/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/services/upholstery-cleaning/"]')).toBeTruthy();
-    expect(container.querySelector('footer a[href="/services/#tile-grout"]')?.textContent).toContain("Tile & Grout Cleaning");
-    expect(container.querySelector('footer a[href="/services/#commercial"]')).toBeTruthy();
+    expect(container.querySelector('footer a[href="/services/tile-grout-cleaning/"]')?.textContent).toContain("Tile & Grout Cleaning");
+    expect(container.querySelector('footer a[href="/services/commercial-carpet-cleaning/"]')).toBeTruthy();
     expect(container.querySelector('footer a[href="/services/area-rug-cleaning/"]')).toBeTruthy();
-    expect(container.querySelector('footer a[href="/blog/remove-pet-stains-odors/"]')?.textContent).toContain(
+    expect(container.querySelector('footer a[href="/services/pet-stain-odor-removal/"]')?.textContent).toContain(
       "Pet Stain/Odor Removal",
     );
     expect(container.querySelector("footer")).not.toBeNull();
@@ -45,7 +45,7 @@ describe("home page", () => {
     expect(text).not.toContain("Privacy Policy");
 
     expect(container.querySelector("iframe[src*='mediadelivery']")).toBeNull();
-    expect(container.querySelectorAll("a[href='tel:+16304030180']").length).toBeGreaterThan(0);
+    expect(container.querySelectorAll("a[href='tel:+16308309867']").length).toBeGreaterThan(0);
 
     const photos = [...container.querySelectorAll("picture img")];
     expect(photos.length).toBeGreaterThanOrEqual(8);
@@ -113,6 +113,7 @@ describe("quote form", () => {
       "Area Rug Cleaning",
       "Tile & Grout Cleaning",
       "Commercial Carpet Cleaning",
+      "Pet Stain/Odor Removal",
     ]);
     vi.unstubAllGlobals();
   });

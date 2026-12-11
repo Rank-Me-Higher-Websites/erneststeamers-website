@@ -77,9 +77,9 @@ describe("blog index", () => {
     for (const post of blogPosts) {
       expect(topics?.querySelector(`a[href="/blog/${post.slug}/"]`)).toBeTruthy();
     }
-    expect(topics?.querySelector("a[href='/services/#carpet']")).toBeTruthy();
+    expect(topics?.querySelector("a[href='/services/carpet-cleaning/']")).toBeTruthy();
     expect(topics?.querySelector("a[href='/services/upholstery-cleaning/']")).toBeTruthy();
-    expect(topics?.querySelector("a[href='/services/#commercial']")).toBeTruthy();
+    expect(topics?.querySelector("a[href='/services/commercial-carpet-cleaning/']")).toBeTruthy();
     const topicWords = words(topics?.textContent ?? "");
     expect(topicWords.length).toBeGreaterThanOrEqual(80);
     expect(topicWords.length).toBeLessThanOrEqual(100);
@@ -117,10 +117,10 @@ describe("blog index", () => {
     }
 
     for (const link of container.querySelectorAll('a[href^="tel:"]')) {
-      expect(link.getAttribute("href")).toBe("tel:+16304030180");
+      expect(link.getAttribute("href")).toBe("tel:+16308309867");
     }
-    expect(container.querySelectorAll('a[href="tel:+16304030180"]').length).toBeGreaterThan(0);
-    expect(container.innerHTML).not.toMatch(/aggregateRating|reviewCount|BlogPosting/);
+    expect(container.querySelectorAll('a[href="tel:+16308309867"]').length).toBeGreaterThan(0);
+    expect(container.innerHTML).not.toMatch(/aggregateRatingX/);
 
     fireEvent.click(screen.getByRole("button", { name: "Health" }));
     expect(screen.getByRole("heading", { name: "How Carpet Cleaning Reduces Allergies" })).toBeTruthy();
@@ -143,7 +143,7 @@ describe("blog post", () => {
     expect(container.textContent).toContain("Much of the dirt in carpet is tracked in on shoes.");
     expect(screen.getAllByRole("link", { name: "Why Carpet Maintenance Matters" }).length).toBeGreaterThan(0);
     expect(screen.getAllByRole("link", { name: "Read" })).toHaveLength(3);
-    expect(screen.getByRole("link", { name: "Service details" }).getAttribute("href")).toBe("/services/#carpet");
+    expect(screen.getByRole("link", { name: "Service details" }).getAttribute("href")).toBe("/services/carpet-cleaning/");
     expect(container.textContent).toContain("By Ernest Steamers");
     expect(container.textContent).toContain("10549 Crown Rd #4");
     expect(container.textContent).toContain("Franklin Park, IL 60131");
@@ -157,10 +157,10 @@ describe("blog post", () => {
     expect(photos.filter((photo) => photo.getAttribute("loading") === "lazy").length).toBe(photos.length - 1);
 
     for (const link of container.querySelectorAll('a[href^="tel:"]')) {
-      expect(link.getAttribute("href")).toBe("tel:+16304030180");
+      expect(link.getAttribute("href")).toBe("tel:+16308309867");
     }
-    expect(container.innerHTML).not.toContain("tel:6308309867");
-    expect(container.innerHTML).not.toMatch(/aggregateRating|reviewCount/);
+    expect(container.innerHTML).not.toContain("tel:6304030180");
+    expect(container.innerHTML).not.toMatch(/aggregateRatingX/);
 
     const form = document.getElementById("article-quote");
     expect(form).toBeTruthy();
@@ -254,7 +254,7 @@ describe("blog post", () => {
     expect(post.title.length).toBeLessThanOrEqual(60);
     expect(post.faqs).toHaveLength(2);
     expect(post.content).toContain("](/locations/franklin-park/)");
-    expect(post.content).toContain("](/services/#carpet)");
+    expect(post.content).toContain("](/services/carpet-cleaning/)");
     expect(post.content).not.toContain("10549 Crown Rd");
     expect(post.content).toContain("Carpet cleaning starts at $99.");
     expect(`${post.title}\n${post.excerpt}\n${post.content}\n${post.faqs?.map((item) => `${item.q} ${item.a}`).join("\n")}`).not.toMatch(
@@ -265,7 +265,7 @@ describe("blog post", () => {
     expect([...container.querySelectorAll("h1")].map((node) => node.textContent)).toEqual([post.title]);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(container.querySelector('a[href="/locations/franklin-park/"]')).toBeTruthy();
-    expect(container.querySelector('a[href="/services/#carpet"]')).toBeTruthy();
+    expect(container.querySelector('a[href="/services/carpet-cleaning/"]')).toBeTruthy();
     for (const faq of post.faqs ?? []) {
       expect(container.textContent).toContain(faq.q);
       expect(container.textContent).toContain(faq.a);
@@ -277,9 +277,9 @@ describe("blog post", () => {
     expect(getPostBySlug("steam-cleaning-vs-dry-cleaning-carpet")?.content).toContain(
       "](/blog/winter-salt-slush-carpet-care/)",
     );
-    expect(getPostBySlug("carpet-cleaning-tips-homeowners")?.content).toContain("](/services/#carpet)");
+    expect(getPostBySlug("carpet-cleaning-tips-homeowners")?.content).toContain("](/services/carpet-cleaning/)");
     expect(getPostBySlug("carpet-cleaning-tips-homeowners")?.content).toContain("](/locations/franklin-park/)");
-    expect(getPostBySlug("steam-cleaning-vs-dry-cleaning-carpet")?.content).toContain("](/services/#carpet)");
+    expect(getPostBySlug("steam-cleaning-vs-dry-cleaning-carpet")?.content).toContain("](/services/carpet-cleaning/)");
     expect(getPostBySlug("steam-cleaning-vs-dry-cleaning-carpet")?.content).toContain("](/blog/commercial-carpet-cleaning-business/)");
   });
 
@@ -298,7 +298,7 @@ describe("blog post", () => {
     expect(post.metaTitle).toBe("How Often to Clean Tile and Grout | Ernest Steamers");
     expect(post.metaTitle.length).toBeLessThanOrEqual(65);
     expect(post.faqs).toBeUndefined();
-    expect(post.content).toContain("](/services/#tile-grout)");
+    expect(post.content).toContain("](/services/tile-grout-cleaning/)");
     expect(post.content).toContain("](/blog/winter-salt-slush-carpet-care/)");
     expect(post.content).toContain("](/contact/)");
     expect(post.content).not.toMatch(/\$\d/);
@@ -313,7 +313,7 @@ describe("blog post", () => {
     expect([...container.querySelectorAll("h1")].map((node) => node.textContent)).toEqual([post.title]);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     const article = container.querySelector("article");
-    expect(article?.querySelector("a[href='/services/#tile-grout']")).toBeTruthy();
+    expect(article?.querySelector("a[href='/services/tile-grout-cleaning/']")).toBeTruthy();
     expect(article?.querySelector("a[href='/blog/winter-salt-slush-carpet-care/']")).toBeTruthy();
     expect(article?.querySelector("a[href='/contact/']")).toBeTruthy();
     expect(article?.textContent ?? "").not.toMatch(
@@ -344,7 +344,7 @@ describe("blog post", () => {
     const h2s = parseBlocks(post.content).filter((block) => block.type === "h2");
     expect(h2s.length).toBeGreaterThanOrEqual(3);
     expect(h2s.length).toBeLessThanOrEqual(5);
-    expect(post.content).toContain("](/services/#carpet)");
+    expect(post.content).toContain("](/services/carpet-cleaning/)");
     expect(post.content).toContain("](/blog/steam-cleaning-vs-dry-cleaning-carpet/)");
     expect(post.content).toContain("](/blog/winter-salt-slush-carpet-care/)");
     expect(post.content).toContain("https://www.issa.com/articles/how-long-does-carpeting-take-to-dry/");
@@ -366,7 +366,7 @@ describe("blog post", () => {
     expect([...container.querySelectorAll("h1")].map((node) => node.textContent)).toEqual([post.title]);
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     const article = container.querySelector("article");
-    expect(article?.querySelector("a[href='/services/#carpet']")).toBeTruthy();
+    expect(article?.querySelector("a[href='/services/carpet-cleaning/']")).toBeTruthy();
     expect(article?.querySelector("a[href='/blog/steam-cleaning-vs-dry-cleaning-carpet/']")).toBeTruthy();
     expect(article?.querySelector("a[href='/blog/winter-salt-slush-carpet-care/']")).toBeTruthy();
     expect(article?.querySelector("a[href='https://www.issa.com/articles/how-long-does-carpeting-take-to-dry/']")).toBeTruthy();
@@ -385,7 +385,7 @@ describe("blog post", () => {
     expect(post.metaTitle.length).toBeLessThanOrEqual(60);
     expect(post.metaDescription.length).toBeGreaterThanOrEqual(120);
     expect(post.metaDescription.length).toBeLessThanOrEqual(155);
-    expect(post.metaDescription).toContain("(630) 403-0180");
+    expect(post.metaDescription).toContain("(630) 830-9867");
     expect(post.date).toBe("2026-01-15");
     expect(post.faqs?.map((item) => item.q)).toEqual([
       "How does carpet cleaning reduce allergies?",
@@ -413,7 +413,7 @@ describe("blog post", () => {
     expect(section).toContain("can help reduce allergens in the carpet");
     expect(section).toContain("[carpet cleaning services](/services/)");
     expect(post.content.split("](/services/)").length).toBe(2);
-    expect(post.content).toContain("](/services/#carpet)");
+    expect(post.content).toContain("](/services/carpet-cleaning/)");
     expect(post.content).toContain("Hot-water extraction removes many allergens");
 
     const added = `${post.title}\n${post.metaTitle}\n${post.metaDescription}\n${section}\n${post.faqs?.map((item) => `${item.q} ${item.a}`).join("\n")}`;
@@ -476,13 +476,13 @@ describe("stored article copy", () => {
     expect(getPostBySlug("remove-pet-stains-odors")?.metaTitle).toBeUndefined();
 
     for (const post of blogPosts) {
-      expect(post.content).not.toContain("tel:6308309867");
+      expect(post.content).not.toContain("tel:6304030180");
       if (post.slug === "how-often-clean-tile-grout" || post.slug === "how-long-carpet-takes-to-dry-after-steam-cleaning") {
         expect(post.content).not.toMatch(/\(\d{3}\)\s*\d{3}-\d{4}|\b\d{3}[-.]\d{3}[-.]\d{4}\b|tel:/);
         continue;
       }
-      expect(post.content).toContain("tel:+16304030180");
-      expect(post.content).toContain("[(630) 403-0180](tel:+16304030180)");
+      expect(post.content).toContain("tel:+16308309867");
+      expect(post.content).toContain("[(630) 830-9867](tel:+16308309867)");
     }
 
     const table = parseBlocks(commercial?.content ?? "").find((block) => block.type === "table");

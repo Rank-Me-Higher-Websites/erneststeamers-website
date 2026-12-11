@@ -176,7 +176,7 @@ const measureExpression = `(() => {
     menuReport = { scrollHeight: menu.scrollHeight, clientHeight: menu.clientHeight, labels };
   }
   const phone = [...document.querySelectorAll("nav a[href^='tel:']")].map((link) => link.getAttribute("href"));
-  if (!phone.includes("tel:+16304030180")) problems.push("header phone href changed");
+  if (!phone.includes("tel:+16308309867")) problems.push("header phone href changed");
   return JSON.stringify({
     width,
     height: window.innerHeight,

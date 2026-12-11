@@ -26,11 +26,11 @@ const linkClass = `font-semibold text-primary underline decoration-[hsl(216,60%,
 const AREA_WIDTHS = [480, 768] as const;
 
 const serviceLinks = [
-  { label: "Carpet cleaning", href: "/services/#carpet" },
+  { label: "Carpet cleaning", href: "/services/carpet-cleaning/" },
   { label: "Upholstery cleaning", href: "/services/upholstery-cleaning/" },
   { label: "Area rug cleaning", href: "/services/area-rug-cleaning/" },
-  { label: "Tile and grout cleaning", href: "/services/#tile-grout" },
-  { label: "Commercial carpet cleaning", href: "/services/#commercial" },
+  { label: "Tile and grout cleaning", href: "/services/tile-grout-cleaning/" },
+  { label: "Commercial carpet cleaning", href: "/services/commercial-carpet-cleaning/" },
 ] as const;
 
 function focusQuoteForm() {
@@ -250,7 +250,7 @@ const ServiceAreas = () => {
             <p className={`${bodyText} mt-4`}>{quotingAcrossTowns}</p>
             <h3 className="mt-8 font-heading text-2xl font-bold text-primary">Services in these towns</h3>
             <p className={`${bodyText} mt-3`}>
-              The same five services are available in every town listed above. Carpet cleaning starts at $99. The
+              The same six services are available in every town listed above. Carpet cleaning starts at $99. The
               other four are quoted from the rooms or pieces, the size, and the condition.
             </p>
             <ul className="mt-4 space-y-2">

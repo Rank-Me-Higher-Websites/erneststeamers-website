@@ -15,11 +15,11 @@ import { FRANKLIN_PARK_PAGE, PHONE_DISPLAY, PRIMARY_LOCATION, formatAddress } fr
 const linkClass = `font-semibold text-primary underline decoration-[hsl(216,60%,22%)] underline-offset-4 ${focusRing}`;
 
 const services = [
-  { label: "Carpet Cleaning", href: "/services/#carpet", startsAt: true },
+  { label: "Carpet Cleaning", href: "/services/carpet-cleaning/", startsAt: true },
   { label: "Upholstery Cleaning", href: "/services/upholstery-cleaning/" },
   { label: "Area Rug Cleaning", href: "/services/area-rug-cleaning/" },
-  { label: "Tile & Grout Cleaning", href: "/services/#tile-grout" },
-  { label: "Commercial Carpet Cleaning", href: "/services/#commercial" },
+  { label: "Tile & Grout Cleaning", href: "/services/tile-grout-cleaning/" },
+  { label: "Commercial Carpet Cleaning", href: "/services/commercial-carpet-cleaning/" },
 ];
 
 function focusQuoteForm() {

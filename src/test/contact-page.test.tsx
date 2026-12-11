@@ -30,13 +30,13 @@ describe("contact page", () => {
     expect(mainText).not.toContain("60103");
     expect(mainText).toContain("10549 Crown Rd #4");
     expect(mainText).toContain("Franklin Park, IL 60131");
-    expect(mainText).toContain("(630) 403-0180");
+    expect(mainText).toContain("(630) 830-9867");
     expect(mainText).toContain("info@erneststeamers.com");
     expect(mainText).toContain("What happens next");
     expect(mainText).not.toMatch(banned);
 
-    expect(container.querySelector("a[href='tel:6308309867']")).toBeNull();
-    expect(container.querySelectorAll("a[href='tel:+16304030180']").length).toBeGreaterThan(0);
+    expect(container.querySelector("a[href='tel:6304030180']")).toBeNull();
+    expect(container.querySelectorAll("a[href='tel:+16308309867']").length).toBeGreaterThan(0);
     expect(container.querySelector("a[href='/contact/']")).toBeTruthy();
     expect(container.querySelector("a[href='/locations/franklin-park/']")).toBeTruthy();
     expect(container.querySelector("a[href='/services/']")).toBeTruthy();
@@ -74,7 +74,7 @@ describe("contact page", () => {
     expect(form?.getAttribute("action")).toBeNull();
 
     const bar = container.querySelector("[data-testid='bar-sticky-mobile']");
-    expect(bar?.textContent).toContain("Call (630) 403-0180");
+    expect(bar?.textContent).toContain("Call (630) 830-9867");
     expect(bar?.textContent).not.toMatch(/Get a quote/i);
 
     for (const link of container.querySelectorAll("a[href^='/']")) {
@@ -118,12 +118,10 @@ describe("contact page", () => {
     expect([...new Set(emails)]).toEqual(["info@erneststeamers.com"]);
   });
 
-  it("prerenders Monday–Friday and Saturday–Sunday hours on the contact page and every LocalBusiness node", () => {
+  it("prerenders Monday–Sunday GBP hours on the contact page and every LocalBusiness node", () => {
     const { html, head } = prerender("/contact/");
-    expect(html).toContain("Monday–Friday");
-    expect(html).toContain("7:00 AM–9:00 PM");
-    expect(html).toContain("Saturday–Sunday");
-    expect(html).toContain("7:00 AM–5:00 PM");
+    expect(html).toContain("Monday–Sunday");
+    expect(html).toContain("7:00 AM–7:00 PM");
     expect(html).not.toContain("7 am to 7 pm");
     expect(html).not.toContain("9 am to 3 pm");
 
@@ -145,15 +143,9 @@ describe("contact page", () => {
     const hours = [
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         opens: "07:00",
-        closes: "21:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
-        opens: "07:00",
-        closes: "17:00",
+        closes: "19:00",
       },
     ];
     const businesses = nodes.filter((node) => node["@type"] === "LocalBusiness");
@@ -161,9 +153,7 @@ describe("contact page", () => {
     for (const business of businesses) {
       expect(business.openingHoursSpecification).toEqual(hours);
     }
-    expect(head).toContain('"opens":"07:00","closes":"21:00"');
-    expect(head).toContain('"opens":"07:00","closes":"17:00"');
-    expect(head).not.toContain('"closes":"19:00"');
+    expect(head).toContain('"opens":"07:00","closes":"19:00"');
     expect(head).not.toContain('"closes":"15:00"');
   });
 });

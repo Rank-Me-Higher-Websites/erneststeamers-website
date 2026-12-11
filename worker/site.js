@@ -7,8 +7,7 @@ export const PAGES_ORIGIN = 'https://erneststeamers.pages.dev';
 const EXACT = {
   '/about-us': '/about/', '/about-us/': '/about/',
   '/contact-us': '/contact/', '/contact-us/': '/contact/',
-  '/carpet-cleaning': '/services/', '/carpet-cleaning/': '/services/',
-  '/services/carpet-cleaning': '/services/', '/services/carpet-cleaning/': '/services/',
+  '/carpet-cleaning': '/services/carpet-cleaning/', '/carpet-cleaning/': '/services/carpet-cleaning/',
   '/is-professional-upholstery-cleaning-worthit-heres-what-you-need-to-know': '/blog/upholstery-cleaning-benefits/',
   '/is-professional-upholstery-cleaning-worthit-heres-what-you-need-to-know/': '/blog/upholstery-cleaning-benefits/',
   '/author': '/blog/', '/author/': '/blog/',

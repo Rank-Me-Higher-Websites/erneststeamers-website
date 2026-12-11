@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@/entry-server";
 
-const DISPLAY = "(630) 403-0180";
-const TEL = "tel:+16304030180";
-const SCHEMA = "+1-630-403-0180";
-const ALT = "630-830-9867";
+const DISPLAY = "(630) 830-9867";
+const TEL = "tel:+16308309867";
+const SCHEMA = "+1-630-830-9867";
+const ALT = "630-403-0180";
 
 function telephones(value: unknown): string[] {
   const found: string[] = [];
@@ -24,15 +24,15 @@ function telephones(value: unknown): string[] {
 
 describe("tracking phone on prerendered pages", () => {
   for (const path of ["/", "/contact/"]) {
-    it(`${path} shows (630) 403-0180 in the page and in LocalBusiness telephone`, () => {
+    it(`${path} shows (630) 830-9867 in the page and in LocalBusiness telephone`, () => {
       const { html, head } = render(path);
       expect(html).toContain(DISPLAY);
       expect(html).toContain(TEL);
-      expect(html).toContain(`alt ${ALT}`);
-      expect(html).not.toContain("tel:+16308309867");
+      expect(html).toContain(`direct line ${ALT}`);
+      expect(html).not.toContain("tel:+16304030180");
       expect(html).not.toContain("(800) 270-6228");
       expect(html).not.toContain("800-270-6228");
-      expect(html.split(`alt ${ALT}`).join("")).not.toContain(ALT);
+      expect(html.split(`direct line ${ALT}`).join("")).not.toContain(ALT);
 
       expect(html).toContain("10549 Crown Rd #4");
       expect(html).toContain("Franklin Park, IL 60131");

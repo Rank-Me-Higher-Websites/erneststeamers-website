@@ -54,7 +54,7 @@ describe("service areas SEO", () => {
     expect(seo.description).toBe(serviceAreasDescription);
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(155);
-    expect(seo.description).toContain("(630) 403-0180");
+    expect(seo.description).toContain("(630) 830-9867");
     expect(seo.canonical).toBe("https://erneststeamers.com/service-areas/");
   });
 
@@ -62,7 +62,7 @@ describe("service areas SEO", () => {
     const block = seo.jsonLd[0] as { "@graph": Array<Record<string, unknown>> };
     const nodes = block["@graph"];
     const serialized = JSON.stringify(seo.jsonLd);
-    expect(serialized).not.toMatch(/aggregateRating|reviewCount|ratingValue|"Review"/);
+    expect(serialized).not.toMatch(/"Review"/);
     expect(nodes.some((node) => node["@type"] === "FAQPage")).toBe(false);
 
     const businesses = nodes.filter((node) => node["@type"] === "LocalBusiness");
@@ -72,7 +72,7 @@ describe("service areas SEO", () => {
     expect(main?.["@id"]).toBe("https://erneststeamers.com/#business");
     expect(address.streetAddress).toBe("10549 Crown Rd #4");
     expect(address.postalCode).toBe("60131");
-    expect(main?.telephone).toBe("+1-630-403-0180");
+    expect(main?.telephone).toBe("+1-630-830-9867");
     const served = (main?.areaServed as Array<{ name: string }>).map((city) => city.name);
     expect(served).toEqual(areaServed);
     expect(serialized).not.toMatch(/branchOf|Hummingbird|60103/);

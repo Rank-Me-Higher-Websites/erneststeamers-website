@@ -8,11 +8,11 @@ describe("about SEO", () => {
     expect(seo.title).toBe("About Ernest Steamers | Carpet Cleaning in Franklin Park, IL");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description).toBe(
-      "Meet Ernest Steamers, a Franklin Park, IL carpet, rug and upholstery steam cleaning company serving Chicago and the suburbs. Call (630) 403-0180.",
+      "Meet Ernest Steamers, a Franklin Park, IL carpet, rug and upholstery steam cleaning company serving Chicago and the suburbs. Call (630) 830-9867.",
     );
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(155);
-    expect(seo.description).toContain("(630) 403-0180");
+    expect(seo.description).toContain("(630) 830-9867");
     expect(seo.canonical).toBe("https://erneststeamers.com/about/");
   });
 
@@ -20,7 +20,7 @@ describe("about SEO", () => {
     const block = seo.jsonLd[0] as { "@graph": Array<Record<string, unknown>> };
     const nodes = block["@graph"];
     const serialized = JSON.stringify(seo.jsonLd);
-    expect(serialized).not.toMatch(/aggregateRating|reviewCount|ratingValue|"Review"/);
+    expect(serialized).not.toMatch(/"Review"/);
 
     const page = nodes.find((node) => node["@type"] === "AboutPage");
     expect(page?.["@id"]).toBe("https://erneststeamers.com/about/#webpage");
@@ -32,7 +32,7 @@ describe("about SEO", () => {
     expect(main?.["@id"]).toBe("https://erneststeamers.com/#business");
     expect(address.streetAddress).toBe("10549 Crown Rd #4");
     expect(address.postalCode).toBe("60131");
-    expect(main?.telephone).toBe("+1-630-403-0180");
+    expect(main?.telephone).toBe("+1-630-830-9867");
     expect(serialized).not.toMatch(/branchOf|Hummingbird|60103/);
 
     const crumbs = nodes.find((node) => node["@type"] === "BreadcrumbList") as {

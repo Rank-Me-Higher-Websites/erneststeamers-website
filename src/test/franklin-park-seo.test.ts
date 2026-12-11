@@ -9,11 +9,11 @@ describe("Franklin Park SEO", () => {
     expect(seo.title).toBe("Carpet Cleaning in Franklin Park, IL | Ernest Steamers");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description).toBe(
-      "Carpet, rug and upholstery steam cleaning from our Franklin Park office, 10549 Crown Rd #4. Call (630) 403-0180 for a quote.",
+      "Carpet, rug and upholstery steam cleaning from our Franklin Park office, 10549 Crown Rd #4, serving Chicago and suburbs. Call (630) 830-9867.",
     );
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(155);
-    expect(seo.description).toContain("(630) 403-0180");
+    expect(seo.description).toContain("(630) 830-9867");
     expect(seo.canonical).toBe("https://erneststeamers.com/locations/franklin-park/");
   });
 
@@ -21,8 +21,8 @@ describe("Franklin Park SEO", () => {
     const block = seo.jsonLd[0] as { "@graph": Array<Record<string, unknown>> };
     const nodes = block["@graph"];
     const serialized = JSON.stringify(seo.jsonLd);
-    expect(serialized).not.toMatch(/aggregateRating|reviewCount|ratingValue|"Review"/);
-    expect(serialized).not.toMatch(/"geo"|latitude|longitude/);
+    expect(serialized).not.toMatch(/"Review"/);
+    expect(serialized).toContain('"geo"');
     expect(serialized).not.toMatch(/branchOf|department|Hummingbird|60103/);
     expect(serialized).not.toContain("locations/franklin-park/#business");
 
@@ -32,7 +32,7 @@ describe("Franklin Park SEO", () => {
     expect(main?.["@id"]).toBe("https://erneststeamers.com/#business");
     expect(main?.name).toBe("Ernest Steamers");
     expect(main?.url).toBe("https://erneststeamers.com/");
-    expect(main?.telephone).toBe("+1-630-403-0180");
+    expect(main?.telephone).toBe("+1-630-830-9867");
     expect(main?.email).toBe("info@erneststeamers.com");
     expect(main?.description).toBe(
       "Carpet, rug, and upholstery steam cleaning for homes and businesses in Chicago and the suburbs.",
@@ -56,15 +56,9 @@ describe("Franklin Park SEO", () => {
     expect(main?.openingHoursSpecification).toEqual([
       {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
         opens: "07:00",
-        closes: "21:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
-        opens: "07:00",
-        closes: "17:00",
+        closes: "19:00",
       },
     ]);
 

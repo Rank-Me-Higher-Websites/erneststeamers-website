@@ -56,13 +56,13 @@ describe("service areas page", () => {
     expect(mainText).toContain("Marketing region");
     expect(mainText).not.toContain("Bartlett office");
     expect(mainText).toContain("not an Ernest Steamers office");
-    expect(mainText).toContain("(630) 403-0180");
+    expect(mainText).toContain("(630) 830-9867");
     expect(mainText).toContain("hot-water extraction");
     expect(mainText).not.toMatch(banned);
     expect(mainText).not.toMatch(hours);
 
-    expect(container.querySelector("a[href='tel:6308309867']")).toBeNull();
-    expect(container.querySelectorAll("a[href='tel:+16304030180']").length).toBeGreaterThan(0);
+    expect(container.querySelector("a[href='tel:6304030180']")).toBeNull();
+    expect(container.querySelectorAll("a[href='tel:+16308309867']").length).toBeGreaterThan(0);
     expect(mainText).not.toContain("1018 Hummingbird Way");
     expect(mainText).not.toContain("60103");
     expect(mainText).toContain("Bartlett");
@@ -177,11 +177,11 @@ describe("service areas page", () => {
     }
 
     expect(container.querySelector("a[href='/services/']")).toBeTruthy();
-    expect(main?.querySelector("a[href='/services/#carpet']")).toBeTruthy();
+    expect(main?.querySelector("a[href='/services/carpet-cleaning/']")).toBeTruthy();
     expect(main?.querySelector("a[href='/services/upholstery-cleaning/']")).toBeTruthy();
     expect(main?.querySelector("a[href='/services/area-rug-cleaning/']")).toBeTruthy();
-    expect(main?.querySelector("a[href='/services/#tile-grout']")).toBeTruthy();
-    expect(main?.querySelector("a[href='/services/#commercial']")).toBeTruthy();
+    expect(main?.querySelector("a[href='/services/tile-grout-cleaning/']")).toBeTruthy();
+    expect(main?.querySelector("a[href='/services/commercial-carpet-cleaning/']")).toBeTruthy();
     expect(container.querySelector("a[href='/blog/']")).toBeTruthy();
     expect(container.querySelector("a[href='/blog/carpet-cleaning-tips-homeowners/']")).toBeTruthy();
     expect(container.querySelector("a[href='#areas-quote']")).toBeTruthy();

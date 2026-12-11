@@ -9,6 +9,7 @@ export const SERVICE_OPTIONS = [
   "Area Rug Cleaning",
   "Tile & Grout Cleaning",
   "Commercial Carpet Cleaning",
+  "Pet Stain/Odor Removal",
 ] as const;
 
 const initialFormData = {

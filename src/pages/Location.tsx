@@ -16,7 +16,7 @@ import { SERVICES_CARPET_SIZES } from "@/lib/homeImages";
 import { serviceDestination } from "@/data/serviceDetails";
 import { serviceBlocks } from "@/data/servicesPage";
 import { franklinNearbyLabels, franklinParkFaqs, franklinParkParagraphs } from "@/data/franklinParkPage";
-import { formatAddress, getOfficeBySlug, mapsDirectionsHref, mapsEmbedSrc } from "@/data/locations";
+import { GOOGLE_BUSINESS_URL, formatAddress, getOfficeBySlug, mapsDirectionsHref, mapsEmbedSrc } from "@/data/locations";
 import NotFound from "./NotFound";
 
 const linkClass = `font-semibold text-primary underline decoration-[hsl(216,60%,22%)] underline-offset-4 ${focusRing}`;
@@ -150,6 +150,15 @@ const LocationPage = () => {
                     className={`${buttonOrange} w-full sm:w-auto`}
                   >
                     Open in Google Maps
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a
+                    href={GOOGLE_BUSINESS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${buttonOutline} w-full sm:w-auto`}
+                  >
+                    Find us on Google
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 </div>

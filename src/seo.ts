@@ -17,7 +17,10 @@ import { faqs } from "@/data/faqs";
 import { franklinParkFaqs } from "@/data/franklinParkPage";
 import { serviceAreasDescription, serviceAreasTitle } from "@/data/serviceAreas";
 import {
+  BUSINESS_GEO,
   BUSINESS_HOURS,
+  BUSINESS_RATING,
+  GOOGLE_BUSINESS_URL,
   FRANKLIN_PARK_PAGE,
   NAP,
   PRIMARY_LOCATION,
@@ -80,6 +83,7 @@ type PageCopy = {
   description: string;
   robots?: string;
   faq?: boolean;
+  image?: string;
 };
 
 const cityLabel = `${PRIMARY_LOCATION.city}, ${PRIMARY_LOCATION.region}`;
@@ -89,26 +93,36 @@ const pages: Record<string, PageCopy> = {
     title: "Carpet Cleaning in Chicago & Suburbs | Ernest Steamers",
     description: `Book carpet steam cleaning from $99 in Chicago and the suburbs. Request a quote for rugs, sofas or tile from our Franklin Park crew. Call ${NAP.phoneDisplay}.`,
     faq: true,
+    image: `${SITE}/images/home/og.jpg`,
   },
   "/services": {
     title: "Carpet, Rug & Upholstery Cleaning Services | Ernest Steamers",
     description: `Carpet, upholstery, area rug, tile & grout and commercial carpet cleaning in Chicago and suburbs. Carpet cleaning starts at $99. Call ${NAP.phoneDisplay}.`,
+    image: `${SITE}/images/home/carpet.jpg`,
   },
   "/service-areas": {
     title: serviceAreasTitle,
     description: serviceAreasDescription,
+    image: `${SITE}/images/areas/chicago.jpg`,
   },
   "/about": {
     title: "About Ernest Steamers | Carpet Cleaning in Franklin Park, IL",
     description: `Meet Ernest Steamers, a Franklin Park, IL carpet, rug and upholstery steam cleaning company serving Chicago and the suburbs. Call ${NAP.phoneDisplay}.`,
+    image: `${SITE}/images/home/van.jpg`,
   },
   "/contact": {
     title: "Free Carpet Cleaning Quote in Chicago | Ernest Steamers",
     description: `Request a free quote for carpet, rugs or upholstery in Chicago and the suburbs. Carpet cleaning starts at $99. Call ${NAP.phoneDisplay}.`,
+    image: `${SITE}/images/home/van-setup.jpg`,
   },
   "/blog": {
     title: "Carpet Care Guides for Chicago Homes | Ernest Steamers",
     description: `Carpet, upholstery and pet-stain cleaning guides from Ernest Steamers in Franklin Park, IL. Practical tips for Chicago-area homes. Call ${NAP.phoneDisplay}.`,
+  },
+  "/reviews": {
+    title: "Ernest Steamers Reviews | Google Reviews & Ratings",
+    description: `Ernest Steamers is rated ${BUSINESS_RATING.ratingValue} on Google from ${BUSINESS_RATING.reviewCount} reviews. Read our Google reviews or leave one after your cleaning in Chicago and the suburbs. Call ${NAP.phoneDisplay}.`,
+    image: `${SITE}/images/home/equipment.jpg`,
   },
   "/funnel": {
     title: "Carpet Cleaning Quote Request | Ernest Steamers",
@@ -182,6 +196,14 @@ function localBusiness() {
     description:
       "Carpet, rug, and upholstery steam cleaning for homes and businesses in Chicago and the suburbs.",
     address: postalAddress(PRIMARY_LOCATION),
+    geo: { "@type": "GeoCoordinates", latitude: BUSINESS_GEO.latitude, longitude: BUSINESS_GEO.longitude },
+    sameAs: [GOOGLE_BUSINESS_URL],
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: BUSINESS_RATING.ratingValue,
+      reviewCount: BUSINESS_RATING.reviewCount,
+    },
+    priceRange: "$99+",
     parentOrganization: sisterOrganization(),
     ...(SECONDARY_OFFICES.length > 0
       ? { department: SECONDARY_OFFICES.map((office) => ({ "@id": officeId(office.path) })) }
@@ -336,7 +358,7 @@ export function getSeo(pathname: string): SeoMeta {
     const service = serviceBlocks.find(item => item.id === detail.id)!;
     return {
       title: detail.title, description: detail.description, canonical,
-      robots: "index, follow", ogType: "website",
+      robots: "index, follow", ogType: "website", image: `${SITE}${detail.image}`,
       jsonLd: [graph([
         pageNode({ ...detail, canonical }),
         breadcrumbNode([
@@ -346,6 +368,7 @@ export function getSeo(pathname: string): SeoMeta {
         ]),
         { "@type": "Service", "@id": absoluteRoute("/services") + "#" + service.id,
           name: service.title, url: canonical, description: detail.intro, provider: { "@id": MAIN_BUSINESS_ID } },
+        faqNodeFrom(detail.faqs),
       ])],
     };
   }
@@ -357,7 +380,7 @@ export function getSeo(pathname: string): SeoMeta {
     const schemaTitle = `${post.title} | Ernest Steamers`;
     const title = post.metaTitle ?? schemaTitle;
     const description = post.metaDescription;
-    const articleType = post.faqs?.length || post.asBlogPosting ? "BlogPosting" : "Article";
+    const articleType = "BlogPosting" as const;
     return {
       title,
       description,
@@ -406,6 +429,7 @@ export function getSeo(pathname: string): SeoMeta {
       canonical,
       robots: "index, follow",
       ogType: "website",
+      image: `${SITE}/images/home/equipment.jpg`,
       jsonLd: [graph(nodes)],
     };
   }
@@ -428,6 +452,12 @@ export function getSeo(pathname: string): SeoMeta {
       nodes.push(service as unknown as ReturnType<typeof pageNode>);
     }
     nodes.push(faqNodeFrom(serviceFaqs) as unknown as ReturnType<typeof pageNode>);
+  }
+  if (path === "/reviews") {
+    nodes.push(breadcrumbNode([
+      { name: "Home", item: `${SITE}/` },
+      { name: "Reviews", item: canonical },
+    ]) as unknown as ReturnType<typeof pageNode>);
   }
   if (path === "/about" || path === "/contact") {
     nodes.push({
@@ -458,7 +488,7 @@ export function getSeo(pathname: string): SeoMeta {
       name: copy.title,
       description: copy.description,
       blogPost: blogPosts.map((post) => ({
-        "@type": "Article",
+        "@type": "BlogPosting",
         headline: post.title,
         url: absoluteRoute(`/blog/${post.slug}`),
         datePublished: post.date,
@@ -479,7 +509,7 @@ export function getSeo(pathname: string): SeoMeta {
     canonical,
     robots: copy.robots ?? "index, follow",
     ogType: "website",
-    image: path === "/blog" ? `${SITE}${blogImageSrc(featured.image)}` : undefined,
+    image: path === "/blog" ? `${SITE}${blogImageSrc(featured.image)}` : copy.image,
     jsonLd: [graph(nodes)],
   };
 }
@@ -492,6 +522,7 @@ export function getPrerenderPaths(): string[] {
     "/service-areas",
     "/about",
     "/contact",
+    "/reviews",
     "/blog",
     FRANKLIN_PARK_PAGE.path,
     ...SECONDARY_OFFICES.map((office) => office.path),

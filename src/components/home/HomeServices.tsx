@@ -11,13 +11,14 @@ const descriptions: Record<string, string> = {
   rugs: "Individual rugs and runners. Tell us the size and where each rug sits.",
   "tile-grout": "Tile floors and the grout lines between them.",
   commercial: "Carpet in offices, lobbies and shared spaces.",
+  "pet-stain": "Pet spots and odor on carpet and rugs, quoted by room.",
 };
 
 export default function HomeServices() {
   return (
     <section className="sample-book" aria-labelledby="services-heading">
       <div className="sample-heading">
-        <h2 id="services-heading">What needs cleaning?</h2>
+        <h2 id="services-heading">Carpet, rug and upholstery cleaning in Chicago &amp; the suburbs</h2>
         <Link to="/services/">All services <ArrowRight size={17} /></Link>
       </div>
       <ul className="sample-list">

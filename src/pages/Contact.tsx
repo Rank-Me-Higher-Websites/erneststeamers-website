@@ -8,7 +8,7 @@ import QuoteForm from "@/components/QuoteForm";
 import Steps from "@/components/Steps";
 import FaqAccordion from "@/components/FaqAccordion";
 import { bodyText, buttonOrange, focusRing, sectionTitle } from "@/components/home/ui";
-import { EMAIL, FRANKLIN_PARK_PAGE, PHONE_DISPLAY, PRIMARY_LOCATION } from "@/data/locations";
+import { EMAIL, FRANKLIN_PARK_PAGE, GOOGLE_BUSINESS_URL, PHONE_DISPLAY, PRIMARY_LOCATION } from "@/data/locations";
 
 const linkClass = `font-semibold text-primary underline decoration-[hsl(216,60%,22%)] underline-offset-4 ${focusRing}`;
 
@@ -69,6 +69,14 @@ export default function Contact() {
                   </div>
                   <a href={`mailto:${EMAIL}`} className={`${linkClass} mt-4 inline-flex min-h-12 items-center`}>
                     {EMAIL}
+                  </a>
+                  <a
+                    href={GOOGLE_BUSINESS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${linkClass} mt-2 flex min-h-12 items-center`}
+                  >
+                    Find us on Google
                   </a>
                 </div>
                 <OfficeCard

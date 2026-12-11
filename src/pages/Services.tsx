@@ -108,12 +108,12 @@ const Services = () => {
 
         <div className="bg-white px-4 pb-4 pt-10 lg:pt-14">
           <p className={`${bodyText} mx-auto max-w-6xl`}>
-            Five services for homes and businesses in Chicago and the suburbs, from the{" "}
+            Six services for homes and businesses in Chicago and the suburbs, from the{" "}
             <Link to="/locations/franklin-park/" className={linkClass}>
               Franklin Park office
             </Link>
             . Carpet cleaning starts at $99. Upholstery, area rugs, tile and grout,
-            and commercial carpet are quoted for the rooms, the size, and the condition. The towns we cover are on the{" "}
+            commercial carpet, and pet stain removal are quoted for the rooms, the size, and the condition. The towns we cover are on the{" "}
             <Link to="/service-areas/" className={linkClass}>
               service areas
             </Link>{" "}

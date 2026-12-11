@@ -82,7 +82,7 @@ export const serviceBlocks: ServiceBlock[] = [
       {
         text: " for the questions homeowners ask before they book. For wall-to-wall flooring in the same room, see our ",
       },
-      { text: "carpet cleaning details", href: "/services/#carpet" },
+      { text: "carpet cleaning details", href: "/services/carpet-cleaning/" },
       { text: "." },
     ],
     included: [
@@ -193,6 +193,31 @@ export const serviceBlocks: ServiceBlock[] = [
       "Carpet in the offices, lobbies, or other spaces you list",
       "Hot-water extraction by our technicians",
       "A quote based on the space and its condition",
+      "A walkthrough when the cleaning is finished",
+    ],
+  },
+  {
+    id: "pet-stain",
+    nav: "Pet Stains",
+    title: "Pet Stain & Odor Removal",
+    service: "Pet Stain/Odor Removal",
+    image: "carpet",
+    alt: "Ernest Steamers technician steam cleaning a living room carpet with a wand",
+    startsAt: false,
+    body: [
+      {
+        text: "Pet stain and odor removal is for carpet and rugs where accidents have soaked through the fibers into the pad underneath. Our technicians clean the areas you list with hot-water extraction so residue is pulled out of the pile instead of covered up. Name the rooms and spots on the quote request, and say what you already tried. Read the guide to ",
+      },
+      {
+        text: "pet stains and odors",
+        href: "/blog/remove-pet-stains-odors/",
+      },
+      { text: " for what to do before the visit. Pet stain work can be added to a carpet cleaning appointment in the same home." },
+    ],
+    included: [
+      "Pet spots on the carpet or rugs you list",
+      "Hot-water extraction by our technicians",
+      "A quote based on the rooms, size, and condition",
       "A walkthrough when the cleaning is finished",
     ],
   },

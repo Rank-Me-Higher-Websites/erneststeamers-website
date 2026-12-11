@@ -78,7 +78,7 @@ const Blog = () => {
             <h1 className={sectionTitle}>Carpet Cleaning Tips &amp; Guides</h1>
             <div id="blog-intro" className={`${bodyText} mt-4 max-w-3xl space-y-4`}>
               <p>
-                These guides cover practical <TextLink to="/services/#carpet">carpet</TextLink>,{" "}
+                These guides cover practical <TextLink to="/services/carpet-cleaning/">carpet</TextLink>,{" "}
                 <TextLink to="/services/area-rug-cleaning/">rug</TextLink>, and{" "}
                 <TextLink to="/services/upholstery-cleaning/">upholstery</TextLink> care for homes and businesses in the Chicago
                 western suburbs. They take the jobs people describe on a quote: everyday care, pet stains, winter salt
@@ -144,7 +144,7 @@ const Blog = () => {
                     <TextLink to="/blog/how-often-clean-tile-grout/">tile and grout</TextLink>, and{" "}
                     <TextLink to="/blog/how-long-carpet-takes-to-dry-after-steam-cleaning/">drying time</TextLink> cover
                     fresh spills, vacuuming, and dust in the home. The service page is{" "}
-                    <TextLink to="/services/#carpet">carpet cleaning</TextLink>.
+                    <TextLink to="/services/carpet-cleaning/">carpet cleaning</TextLink>.
                   </p>
                 </div>
                 <div>
@@ -152,7 +152,7 @@ const Blog = () => {
                   <p className={`${bodyText} mt-2`}>
                     <TextLink to="/blog/steam-cleaning-vs-dry-cleaning-carpet/">Steam cleaning versus dry cleaning</TextLink>{" "}
                     compares hot-water extraction with low-moisture cleaning. The service page is{" "}
-                    <TextLink to="/services/#carpet">carpet cleaning</TextLink>.
+                    <TextLink to="/services/carpet-cleaning/">carpet cleaning</TextLink>.
                   </p>
                 </div>
                 <div>
@@ -168,7 +168,7 @@ const Blog = () => {
                   <p className={`${bodyText} mt-2`}>
                     The <TextLink to="/blog/commercial-carpet-cleaning-business/">business guide</TextLink> covers
                     offices, shops, soil, and visits around open hours. The service page is{" "}
-                    <TextLink to="/services/#commercial">commercial carpet cleaning</TextLink>.
+                    <TextLink to="/services/commercial-carpet-cleaning/">commercial carpet cleaning</TextLink>.
                   </p>
                 </div>
               </div>

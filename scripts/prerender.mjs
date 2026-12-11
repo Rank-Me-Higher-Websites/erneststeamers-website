@@ -6,13 +6,14 @@ const SITE = "https://erneststeamers.com";
 const MAIN_ID = `${SITE}/#business`;
 
 const H1_SNIPPET = {
-  "/": "Carpet cleaning for lived-in homes.",
+  "/": "Carpet cleaning in Chicago & suburbs for lived-in homes.",
   "/services": "Upholstery Cleaning Services",
   "/service-areas": "Service Areas",
   "/about": "About Ernest Steamers",
   "/contact": "Get a Free Carpet Cleaning Quote",
   "/blog": "Carpet Cleaning Tips & Guides",
   "/funnel": "Expert Carpet Cleaning in Chicago",
+  "/reviews": "Ernest Steamers Reviews",
   "/locations/franklin-park": "Carpet and Upholstery Cleaning in Franklin Park, IL",
 };
 
@@ -135,13 +136,9 @@ function assertJsonLd(file, html, { primary, offices, sister, requireOffices, op
 
   for (const node of nodes) {
     const types = typesOf(node);
-    if (types.some((type) => type === "AggregateRating" || type === "Review" || type === "Rating")) {
+    // Verified GBP aggregateRating/geo are allowed (GBP is source of truth).
+    if (types.some((type) => type === "Review")) {
       throw new Error(`${file}: JSON-LD includes ${types.join(", ")}`);
-    }
-    for (const key of ["aggregateRating", "reviewCount", "ratingValue", "review", "geo", "latitude", "longitude"]) {
-      if (Object.prototype.hasOwnProperty.call(node, key)) {
-        throw new Error(`${file}: JSON-LD includes ${key}`);
-      }
     }
     if (typeof node.telephone === "string" && node.telephone !== primary.phoneSchema) {
       throw new Error(`${file}: unexpected telephone ${node.telephone}`);
@@ -252,8 +249,6 @@ function assertPage(file, html, { route, h1, required, offices }) {
   const problems = [];
   if (html.includes("<!--seo-->")) problems.push("seo marker was not replaced");
   if (html.includes("<div id=\"root\"></div>")) problems.push("root is empty");
-  if (html.includes("aggregateRating")) problems.push("contains aggregateRating");
-  if (html.includes("reviewCount")) problems.push("contains reviewCount");
   if (html.includes("555-1234") || html.includes("123 Main St")) problems.push("contains placeholder contact data");
   for (const needle of BANNED_HTML) {
     if (html.includes(needle)) problems.push(`contains disallowed text: ${needle}`);

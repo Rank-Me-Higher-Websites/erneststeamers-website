@@ -4,6 +4,7 @@ import { Mail, MapPin, Clock } from "lucide-react";
 import {
   BUSINESS_HOURS,
   EMAIL,
+  GOOGLE_BUSINESS_URL,
   PHONE_ALT_DISPLAY,
   PHONE_DISPLAY,
   PRIMARY_LOCATION,
@@ -21,16 +22,17 @@ const quickLinks = [
   ...SECONDARY_OFFICES.map((office) => ({ label: `${office.city} Office`, path: office.path })),
   { label: "About Us", path: "/about/" },
   { label: "Blog", path: "/blog/" },
+  { label: "Reviews", path: "/reviews/" },
   { label: "Contact", path: "/contact/" },
 ];
 
 const serviceLinks = [
-  { label: "Carpet Cleaning", path: "/services/#carpet" },
+  { label: "Carpet Cleaning", path: "/services/carpet-cleaning/" },
   { label: "Upholstery Cleaning", path: "/services/upholstery-cleaning/" },
-  { label: "Tile & Grout Cleaning", path: "/services/#tile-grout" },
-  { label: "Commercial Carpet Cleaning", path: "/services/#commercial" },
+  { label: "Tile & Grout Cleaning", path: "/services/tile-grout-cleaning/" },
+  { label: "Commercial Carpet Cleaning", path: "/services/commercial-carpet-cleaning/" },
   { label: "Area Rug Cleaning", path: "/services/area-rug-cleaning/" },
-  { label: "Pet Stain/Odor Removal", path: "/blog/remove-pet-stains-odors/" },
+  { label: "Pet Stain/Odor Removal", path: "/services/pet-stain-odor-removal/" },
 ];
 
 const Footer = () => {
@@ -45,7 +47,7 @@ const Footer = () => {
             <a href={phoneTelHref()} className="block font-heading font-bold text-primary-foreground text-base lg:text-xl">
               {PHONE_DISPLAY}
             </a>
-            <p className="mb-2 text-xs text-primary-foreground/70 lg:mb-3 lg:text-sm">{`alt ${PHONE_ALT_DISPLAY}`}</p>
+            <p className="mb-2 text-xs text-primary-foreground/70 lg:mb-3 lg:text-sm">{`direct line ${PHONE_ALT_DISPLAY}`}</p>
             <ul className="space-y-1.5 lg:space-y-2.5">
               <li className="flex items-start gap-1.5 lg:gap-2">
                 <Mail className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-accent mt-0.5 flex-shrink-0" />
@@ -72,6 +74,14 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
+            <a
+              href={GOOGLE_BUSINESS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-2 inline-flex min-h-8 items-center text-xs font-semibold text-primary-foreground/80 transition-colors hover:text-accent lg:mb-3 lg:text-sm"
+            >
+              Find us on Google
+            </a>
             <SisterCompanyFooterLinks />
           </div>
 

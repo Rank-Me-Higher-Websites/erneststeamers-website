@@ -32,7 +32,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-long-carpet-takes-to-dry-after-steam-cleaning",
     title: "How Long Carpet Takes to Dry After Steam Cleaning",
-    metaTitle: "How Long Carpet Takes to Dry | Ernest Steamers",
+    metaTitle: "How Long Carpet Takes to Dry After Steam | Ernest Steamers",
     metaDescription:
       `How long carpet takes to dry after steam cleaning depends on the carpet, the pad, airflow, and indoor heat. Call ${PHONE_DISPLAY}.`,
     excerpt:
@@ -42,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-11-17",
     topic: "Carpets",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     asBlogPosting: true,
@@ -56,7 +56,7 @@ Airflow matters as much as the fiber. The air sitting on the carpet can fill wit
 
 Any hour range you may hear is general industry guidance for cleaning that uses air movers. It is not a drying time for an Ernest Steamers visit. ISSA writes that technicians who use air movers can tell a customer the carpet should dry in three to six hours, and sometimes faster. A closed room, a humid day, or a pad that is still holding water can take longer than the face yarn. We do not name a dry time for your rooms before we see them.
 
-[Steam cleaning and a low-moisture clean](/blog/steam-cleaning-vs-dry-cleaning-carpet/) leave different amounts of water in the yarn. Less water often means the carpet is ready sooner. Hot-water extraction is the method we use for wall-to-wall carpet because the suction lifts soil a vacuum can leave behind. The visit is listed under [carpet cleaning](/services/#carpet).
+[Steam cleaning and a low-moisture clean](/blog/steam-cleaning-vs-dry-cleaning-carpet/) leave different amounts of water in the yarn. Less water often means the carpet is ready sooner. Hot-water extraction is the method we use for wall-to-wall carpet because the suction lifts soil a vacuum can leave behind. The visit is listed under [carpet cleaning](/services/carpet-cleaning/).
 
 ## How does a Chicago winter change drying?
 
@@ -85,14 +85,14 @@ The carpet can still feel wet after it looks dry. Press a clean towel on the spo
 
 Damp yarn also grabs fresh soil. Shoes put grit back into a pile that is still cool, and the path looks soiled again. Waiting until the carpet feels dry avoids that.
 
-[Carpet cleaning](/services/#carpet) at Ernest Steamers is hot-water extraction for the rooms you list. Carpet cleaning starts at $99. The price for your job depends on the rooms, the size, and the condition. We confirm the quote before we schedule. Name the rooms, and say whether any area is already wet, through the [contact form](/contact/).`,
+[Carpet cleaning](/services/carpet-cleaning/) at Ernest Steamers is hot-water extraction for the rooms you list. Carpet cleaning starts at $99. The price for your job depends on the rooms, the size, and the condition. We confirm the quote before we schedule. Name the rooms, and say whether any area is already wet, through the [contact form](/contact/).`,
   },
   {
     slug: "how-often-clean-tile-grout",
     title: "How Often to Clean Tile and Grout in Chicago-Area Homes",
     metaTitle: "How Often to Clean Tile and Grout | Ernest Steamers",
     metaDescription:
-      `How often to clean tile and grout by room: kitchens, bathrooms, entries, and mudrooms in Chicago and the suburbs. Call ${PHONE_DISPLAY}.`,
+      `How often to clean tile and grout by room — kitchens, bathrooms, entries and mudrooms in Chicago and the suburbs. Call Ernest Steamers at ${PHONE_DISPLAY}.`,
     excerpt:
       "How often tile and grout need cleaning depends on the room and the traffic. Kitchens, bathrooms, entryways, and mudrooms each collect different soil, and winter salt sits in the lines.",
     image: "equipment",
@@ -100,7 +100,7 @@ Damp yarn also grabs fresh soil. Shoes put grit back into a pile that is still c
     date: "2026-11-11",
     topic: "Tile",
     author: "Ernest Steamers",
-    serviceHref: "/services/#tile-grout",
+    serviceHref: "/services/tile-grout-cleaning/",
     serviceLabel: "Tile & grout cleaning",
     serviceValue: "Tile & Grout Cleaning",
     content: `Tile and grout do not collect soil the same way in every room. A kitchen picks up grease and crumbs. A bathroom picks up soap and moisture. An entry and a mudroom pick up what shoes bring in, and in winter that includes salt and slush. How often to clean depends on the room and the traffic. This guide is for homeowners in Chicago and the suburbs.
@@ -156,7 +156,7 @@ One busy room is enough reason to ask for a quote. Describe the rooms and what y
 
 ## What professional tile and grout cleaning includes
 
-[Tile and grout cleaning](/services/#tile-grout) covers tile floors and the grout lines between the tiles. Our technicians clean the floor area you put on the quote, whether that is a kitchen, a bathroom, an entry, or another tiled room in the home. The visit is a fit when dirt has settled in the grout and you want that floor cleaned in place.
+[Tile and grout cleaning](/services/tile-grout-cleaning/) covers tile floors and the grout lines between the tiles. Our technicians clean the floor area you put on the quote, whether that is a kitchen, a bathroom, an entry, or another tiled room in the home. The visit is a fit when dirt has settled in the grout and you want that floor cleaned in place.
 
 Tile and grout is quoted for the floor size and the condition. Name the rooms and the floor size when you request the quote, and describe the condition of the grout. That is what the quote is based on. Our technicians clean the tile and the grout lines in those rooms. Move fragile items and small belongings out of the work area before we arrive. We confirm the details with you before the visit is scheduled.
 
@@ -177,7 +177,7 @@ Send the rooms, the floor size, and the condition of the grout through the [cont
     updatedDate: "2026-12-06",
     topic: "Carpets",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     faqs: [
@@ -233,7 +233,7 @@ For a loose hallway runner or entry rug, measure its length and width and tell u
 
 Call when the entry still feels gritty after you vacuum, when a white film keeps coming back, or when slush soaked a path past the mat. Also call if a boot tray overflowed, a melted snow pile sat on the carpet, or a home rinse left the area squishy.
 
-[Carpet cleaning](/services/#carpet) at Ernest Steamers uses hot-water extraction, often called steam cleaning. The machine uses hot water and strong suction. A pre-treatment loosens the film on the yarn. The hot water dissolves salt that a dry vacuum left behind. The vacuum pass pulls that water, and the soil in it, back out of the yarn. Tell us about rust-colored tints or dyed deicer so the visit matches what you see. Whether a tint comes out depends on the fiber and how long the spot has been there. We do not promise that every tint will leave.
+[Carpet cleaning](/services/carpet-cleaning/) at Ernest Steamers uses hot-water extraction, often called steam cleaning. The machine uses hot water and strong suction. A pre-treatment loosens the film on the yarn. The hot water dissolves salt that a dry vacuum left behind. The vacuum pass pulls that water, and the soil in it, back out of the yarn. Tell us about rust-colored tints or dyed deicer so the visit matches what you see. Whether a tint comes out depends on the fiber and how long the spot has been there. We do not promise that every tint will leave.
 
 Dry time is not a number we can set before we see the rooms. A hall with a fan running dries differently from a cold entry where the door opens all afternoon. We describe what to expect for your rooms when we confirm the quote. Keep foot traffic off the cleaned path until it feels dry, and run a household fan if you have one.
 
@@ -260,7 +260,7 @@ Call [${PHONE_DISPLAY}](${phoneTelHref()}) or send a quote request. Describe the
     date: "2026-03-10",
     topic: "Carpets",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     content: `## Why Carpet Maintenance Matters
@@ -302,7 +302,7 @@ Heavy furniture creates permanent indentations in carpet fibers. Moving your fur
 
 ## 5. Schedule Professional Cleaning
 
-No matter how diligent you are with home maintenance, [professional hot-water extraction](/services/#carpet) reaches dirt that vacuums leave in the carpet. How often to book depends on the household, the traffic, and the condition of the carpet. Ask us when you request a quote.
+No matter how diligent you are with home maintenance, [professional hot-water extraction](/services/carpet-cleaning/) reaches dirt that vacuums leave in the carpet. How often to book depends on the household, the traffic, and the condition of the carpet. Ask us when you request a quote.
 
 At Ernest Steamers, our technicians use truck-mounted hot water extraction. Carpet cleaning starts at $99.
 
@@ -324,7 +324,7 @@ These five habits help with everyday care between professional visits. When it i
     date: "2026-02-24",
     topic: "Pet stains",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     content: `## The Hidden Problem with Pet Accidents
@@ -369,7 +369,7 @@ Between professional cleanings, here's how to minimize pet-related carpet damage
 
 ## Tell Us About the Carpet
 
-If pet accidents have marked the carpet, tell us the rooms and the condition when you request a quote for [carpet cleaning](/services/#carpet). Our technicians clean the areas you list.
+If pet accidents have marked the carpet, tell us the rooms and the condition when you request a quote for [carpet cleaning](/services/carpet-cleaning/). Our technicians clean the areas you list.
 
 If the affected item is a rug rather than wall-to-wall carpet, see our [on-site area rug cleaning](/services/area-rug-cleaning/) details before requesting a quote.
 
@@ -388,7 +388,7 @@ If the affected item is a rug rather than wall-to-wall carpet, see our [on-site 
     date: "2026-02-12",
     topic: "Carpets",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     content: `## Understanding Your Carpet Cleaning Options
@@ -441,7 +441,7 @@ Dried road salt is one of those set-in spots a surface clean leaves behind. [Win
 
 ## Which Method Should You Choose?
 
-For most homes and businesses, **hot water extraction (steam cleaning)** is [the method we use](/services/#carpet). It reaches soil that stays in the carpet after vacuuming.
+For most homes and businesses, **hot water extraction (steam cleaning)** is [the method we use](/services/carpet-cleaning/). It reaches soil that stays in the carpet after vacuuming.
 
 Shops and offices with steady foot traffic can see why [commercial carpet cleaning](/blog/commercial-carpet-cleaning-business/) matters beyond a one-time deep clean.
 
@@ -459,9 +459,9 @@ We use truck-mounted hot water extraction. Our technicians run the equipment. Ca
   {
     slug: "upholstery-cleaning-benefits",
     title: "Why You Should Clean Your Upholstery More Often Than You Think",
-    metaTitle: "Upholstery Cleaning Benefits | Ernest Steamers",
+    metaTitle: "Upholstery Cleaning Benefits in Chicago | Ernest Steamers",
     metaDescription:
-      `Why sofas and chairs collect dust, and how upholstery cleaning helps homes in Chicago and the suburbs. Call ${PHONE_DISPLAY}.`,
+      `Why sofas and chairs collect dust, and how professional upholstery cleaning helps homes in Chicago and the suburbs. Call Ernest Steamers at ${PHONE_DISPLAY}.`,
     excerpt:
       "Your couch collects dust and allergens between cleanings. Regular upholstery cleaning helps the fabric in the rooms you use every day.",
     image: "upholstery",
@@ -538,7 +538,7 @@ Quality upholstery is a real investment. Regular professional cleaning protects 
     date: "2026-01-15",
     topic: "Health",
     author: "Ernest Steamers",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning",
     serviceValue: "Carpet Cleaning",
     faqs: [
@@ -606,7 +606,7 @@ Removing trapped dust and dander can help the air in the room.
 
 ## Tips for Allergy Sufferers
 
-In addition to [professional carpet cleaning](/services/#carpet), we recommend:
+In addition to [professional carpet cleaning](/services/carpet-cleaning/), we recommend:
 
 - **Use a HEPA-filter vacuum** and vacuum at least twice a week
 - **Keep indoor humidity from staying high** to discourage dust mites
@@ -624,9 +624,9 @@ Our technicians clean the rooms you list. Ask about the cleaning solution when y
   {
     slug: "commercial-carpet-cleaning-business",
     title: "Commercial Carpet Cleaning: Why It Matters for Your Business",
-    metaTitle: "Commercial Carpet Cleaning | Ernest Steamers",
+    metaTitle: "Commercial Carpet Cleaning in Chicago | Ernest Steamers",
     metaDescription:
-      `Commercial carpet cleaning for offices and shops across Chicago and the suburbs, from Ernest Steamers. Call ${PHONE_DISPLAY}.`,
+      `Commercial carpet cleaning for offices, lobbies and shops across Chicago and the suburbs, from the Ernest Steamers Franklin Park crew. Call ${PHONE_DISPLAY}.`,
     excerpt:
       "First impressions count. Clean carpets in your office or retail space signal professionalism and care. We explain how routine commercial cleaning protects your investment.",
     image: "commercial",
@@ -634,7 +634,7 @@ Our technicians clean the rooms you list. Ask about the cleaning solution when y
     date: "2026-01-03",
     topic: "Commercial",
     author: "Ernest Steamers",
-    serviceHref: "/services/#commercial",
+    serviceHref: "/services/commercial-carpet-cleaning/",
     serviceLabel: "Commercial carpet cleaning",
     serviceValue: "Commercial Carpet Cleaning",
     content: `## First Impressions Start from the Ground Up
@@ -678,7 +678,7 @@ Cleaning frequency depends on your business type and foot traffic:
 
 ## Our Commercial Cleaning Process
 
-Ernest Steamers provides professional [commercial carpet cleaning](/services/#commercial) designed to minimize disruption to your business:
+Ernest Steamers provides professional [commercial carpet cleaning](/services/commercial-carpet-cleaning/) designed to minimize disruption to your business:
 
 ### Flexible Scheduling
 We work around your schedule — evenings, weekends, and early mornings are all available. Your business operations don't need to stop for clean carpets.

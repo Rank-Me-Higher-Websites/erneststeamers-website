@@ -42,7 +42,7 @@ export const serviceRegions: readonly ServiceRegion[] = [
     alt: "Aerial view of the Chicago skyline and Lake Michigan shoreline",
     access:
       "In Chicago, scheduling depends on the building: the floor, whether an elevator or a dock is available, and where the van can stand. A hose run through a lobby or garage takes more setup than a side door on a house. Houses in this group, including Franklin Park, more often have a driveway or an alley, which shortens that run. Winter salt and road grit build up on entry carpet and stair runners, including along the busy roads near O'Hare. Say whether the stop is a curb, a lot, or a driveway.",
-    serviceHref: "/services/#carpet",
+    serviceHref: "/services/carpet-cleaning/",
     serviceLabel: "Carpet cleaning for rooms and stairs",
     towns: [
       "Chicago",
@@ -63,7 +63,7 @@ export const serviceRegions: readonly ServiceRegion[] = [
     alt: "Aerial view of a tree-lined neighborhood of detached houses",
     access:
       "Most stops in this group are detached houses on courts, so the driveway is often longer than at a city walk-up. Townhomes in downtown Glen Ellyn, Elmhurst, Downers Grove, and Naperville may use a guest stall instead of a private drive. St. Charles is listed here as a west stop, and Orland Park as a south stop, even though neither town is in DuPage County. On a tight cul-de-sac the van stays at the curb and the hose runs up the drive. Winter grit collects in the mudroom and on the carpet just inside the garage.",
-    serviceHref: "/services/#tile-grout",
+    serviceHref: "/services/tile-grout-cleaning/",
     serviceLabel: "Tile and grout cleaning for entries",
     towns: [
       "Bloomingdale",
@@ -107,7 +107,7 @@ export const serviceRegions: readonly ServiceRegion[] = [
     alt: "Aerial view of suburban houses, lawns, and a long red-roofed building",
     access:
       "Schaumburg, Palatine, Buffalo Grove, and Vernon Hills mix townhome parking lots and carpeted offices with house streets. Barrington, Long Grove, and Hawthorn Woods tend to have a long private drive and little curb, so say if the van can pull onto the drive. Bartlett is a town we serve in this group, not an Ernest Steamers office. Elgin is the longer trip to the west. Salt from subdivision roads tracks in from the garage to the rooms beyond it.",
-    serviceHref: "/services/#commercial",
+    serviceHref: "/services/commercial-carpet-cleaning/",
     serviceLabel: "Commercial carpet cleaning",
     towns: [
       "Bartlett",
