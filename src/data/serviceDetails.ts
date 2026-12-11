@@ -2,7 +2,7 @@ export const serviceDetails = [
   {
     id: "carpet",
     path: "/services/carpet-cleaning/",
-    title: "Carpet Cleaning in Chicago & Suburbs | Ernest Steamers",
+    title: "Carpet Cleaning Service in Chicago | Ernest Steamers",
     description: "Wall-to-wall carpet steam cleaning in Chicago and the suburbs, starting at $99. Hot-water extraction for living rooms, bedrooms, hallways and stairs from our Franklin Park crew.",
     heading: "Carpet cleaning in Chicago and the suburbs",
     intro: "Ernest Steamers cleans wall-to-wall carpet in houses and apartments across Chicago and the suburbs with hot-water extraction, also called steam cleaning. Carpet cleaning starts at $99, and the exact quote depends on the rooms, the size and the condition — confirmed before the visit is scheduled. Our Franklin Park crew works through the rooms you list, from living rooms and bedrooms to hallways and stairs.",
