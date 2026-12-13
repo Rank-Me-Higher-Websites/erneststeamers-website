@@ -53,7 +53,8 @@ export default function ServiceDetail() {
               ))}
             </dl>
             <p>{detail.note}</p>
-            <p className="mt-4">Our crew works from <Link className="underline" to="/locations/franklin-park/">Franklin Park</Link>. Check the <Link className="underline" to="/service-areas/">towns we serve</Link>.</p>
+            <p className="mt-4">Our crew works from <Link className="underline" to="/locations/franklin-park/">Franklin Park</Link>. Check the <Link className="underline" to="/service-areas/">towns we serve</Link>, including <Link className="underline" to="/service-areas/chicago/">carpet cleaning in Chicago</Link>, <Link className="underline" to="/service-areas/naperville/">carpet cleaning in Naperville</Link>, <Link className="underline" to="/service-areas/schaumburg/">carpet cleaning in Schaumburg</Link> and <Link className="underline" to="/service-areas/evanston/">carpet cleaning in Evanston</Link>.</p>
+            <p className="mt-4">Related services: <Link className="underline" to="/services/carpet-cleaning/">carpet cleaning</Link>, <Link className="underline" to="/services/upholstery-cleaning/">upholstery cleaning</Link>, <Link className="underline" to="/services/tile-grout-cleaning/">tile and grout cleaning</Link> and <Link className="underline" to="/services/pet-stain-odor-removal/">pet stain &amp; odor removal</Link>.</p>
             <Link className="mt-4 inline-block font-semibold text-primary underline" to={detail.guide}>{detail.guideLabel}</Link>
           </section>
           <div className="rounded-xl border p-5">

@@ -16,6 +16,7 @@ import {
 import { faqs } from "@/data/faqs";
 import { franklinParkFaqs } from "@/data/franklinParkPage";
 import { serviceAreasDescription, serviceAreasTitle } from "@/data/serviceAreas";
+import { getTownPageByPath, townPages } from "@/data/townPages";
 import {
   BUSINESS_GEO,
   BUSINESS_HOURS,
@@ -96,7 +97,7 @@ const pages: Record<string, PageCopy> = {
     image: `${SITE}/images/home/og.jpg`,
   },
   "/services": {
-    title: "Carpet, Rug & Upholstery Cleaning Services | Ernest Steamers",
+    title: "Carpet & Upholstery Cleaning Services | Ernest Steamers",
     description: `Carpet, upholstery, area rug, tile & grout and commercial carpet cleaning in Chicago and suburbs. Carpet cleaning starts at $99. Call ${NAP.phoneDisplay}.`,
     image: `${SITE}/images/home/carpet.jpg`,
   },
@@ -106,7 +107,7 @@ const pages: Record<string, PageCopy> = {
     image: `${SITE}/images/areas/chicago.jpg`,
   },
   "/about": {
-    title: "About Ernest Steamers | Carpet Cleaning in Franklin Park, IL",
+    title: "About Ernest Steamers | Franklin Park Carpet Cleaning",
     description: `Meet Ernest Steamers, a Franklin Park, IL carpet, rug and upholstery steam cleaning company serving Chicago and the suburbs. Call ${NAP.phoneDisplay}.`,
     image: `${SITE}/images/home/van.jpg`,
   },
@@ -121,7 +122,7 @@ const pages: Record<string, PageCopy> = {
   },
   "/reviews": {
     title: "Ernest Steamers Reviews | Google Reviews & Ratings",
-    description: `Ernest Steamers is rated ${BUSINESS_RATING.ratingValue} on Google from ${BUSINESS_RATING.reviewCount} reviews. Read our Google reviews or leave one after your cleaning in Chicago and the suburbs. Call ${NAP.phoneDisplay}.`,
+    description: `Ernest Steamers is rated ${BUSINESS_RATING.ratingValue} from ${BUSINESS_RATING.reviewCount} Google reviews. Read reviews or leave one after your cleaning. Call ${NAP.phoneDisplay}.`,
     image: `${SITE}/images/home/equipment.jpg`,
   },
   "/funnel": {
@@ -403,6 +404,38 @@ export function getSeo(pathname: string): SeoMeta {
     };
   }
 
+  const town = getTownPageByPath(path);
+  if (town) {
+    const canonical = absoluteRoute(town.path);
+    return {
+      title: town.title,
+      description: town.description,
+      canonical,
+      robots: "index, follow",
+      ogType: "website",
+      image: `${SITE}/images/areas/${town.region.image}.jpg`,
+      jsonLd: [graph([
+        pageNode({ title: town.title, description: town.description, canonical }),
+        breadcrumbNode([
+          { name: "Home", item: `${SITE}/` },
+          { name: "Service Areas", item: absoluteRoute("/service-areas") },
+          { name: town.displayName, item: canonical },
+        ]),
+        {
+          "@type": "Service",
+          "@id": `${canonical}#carpet-cleaning`,
+          name: `Carpet Cleaning in ${town.displayName}, IL`,
+          serviceType: "Carpet Cleaning",
+          url: canonical,
+          description: town.intro,
+          provider: { "@id": MAIN_BUSINESS_ID },
+          areaServed: { "@type": "City", name: town.displayName },
+        },
+        faqNodeFrom([...town.faqs]),
+      ])],
+    };
+  }
+
   const office = getOfficeByPath(path);
   if (office) {
     const canonical = absoluteRoute(office.path);
@@ -520,6 +553,7 @@ export function getPrerenderPaths(): string[] {
     "/services",
     ...serviceDetails.map(item => item.path),
     "/service-areas",
+    ...townPages.map((page) => page.path),
     "/about",
     "/contact",
     "/reviews",

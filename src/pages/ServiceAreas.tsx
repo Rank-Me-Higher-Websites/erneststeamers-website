@@ -31,6 +31,7 @@ const serviceLinks = [
   { label: "Area rug cleaning", href: "/services/area-rug-cleaning/" },
   { label: "Tile and grout cleaning", href: "/services/tile-grout-cleaning/" },
   { label: "Commercial carpet cleaning", href: "/services/commercial-carpet-cleaning/" },
+  { label: "Pet stain & odor removal", href: "/services/pet-stain-odor-removal/" },
 ] as const;
 
 function focusQuoteForm() {

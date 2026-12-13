@@ -125,10 +125,28 @@ export const serviceRegions: readonly ServiceRegion[] = [
 
 export const publishedTowns: readonly string[] = serviceRegions.flatMap((region) => [...region.towns]);
 
-/** Towns with their own page. Every other town stays plain text. */
-export const townPageHref: Readonly<Record<string, string>> = {
-  "Franklin Park": "/locations/franklin-park/",
-};
+/** Full town name for headings/titles; chips keep the published label. */
+export function townDisplayName(town: string): string {
+  if (town === "Arlington Hts") return "Arlington Heights";
+  if (town === "Mt Prospect") return "Mount Prospect";
+  if (town === "St Charles") return "St. Charles";
+  return town;
+}
+
+export function townSlug(town: string): string {
+  return townDisplayName(town).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+/**
+ * Towns with their own page. Franklin Park is the office page; every other
+ * published town gets a service-area page (no town address is claimed).
+ */
+export const townPageHref: Readonly<Record<string, string>> = Object.fromEntries(
+  publishedTowns.map((town) => [
+    town,
+    town === "Franklin Park" ? "/locations/franklin-park/" : `/service-areas/${townSlug(town)}/`,
+  ]),
+);
 
 export const marketingRegionNote =
   "Each group is a marketing region, not a county boundary. A town in a group is not a promise that every address around it is covered.";

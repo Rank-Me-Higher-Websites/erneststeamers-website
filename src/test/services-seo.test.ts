@@ -8,7 +8,7 @@ describe("services SEO", () => {
   const seo = getSeo("/services/");
 
   it("keeps the title, description, and canonical within the SERP limits", () => {
-    expect(seo.title).toBe("Carpet, Rug & Upholstery Cleaning Services | Ernest Steamers");
+    expect(seo.title).toBe("Carpet & Upholstery Cleaning Services | Ernest Steamers");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description).toBe(
       "Carpet, upholstery, area rug, tile & grout and commercial carpet cleaning in Chicago and suburbs. Carpet cleaning starts at $99. Call (630) 830-9867.",

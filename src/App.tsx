@@ -17,6 +17,7 @@ import BlogPost from "./pages/BlogPost.tsx";
 import Funnel from "./pages/Funnel.tsx";
 import LocationPage from "./pages/Location.tsx";
 import Reviews from "./pages/Reviews.tsx";
+import TownPage from "./pages/TownPage.tsx";
 import NotFound from "./pages/NotFound.tsx";
 
 const queryClient = new QueryClient();
@@ -44,6 +45,7 @@ export function AppRoutes() {
         <Route path="/services/:slug" element={<ServiceDetail />} />
         <Route path="/services" element={<Services />} />
         <Route path="/service-areas" element={<ServiceAreas />} />
+        <Route path="/service-areas/:slug" element={<TownPage />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/reviews" element={<Reviews />} />

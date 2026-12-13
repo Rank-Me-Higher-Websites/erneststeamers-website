@@ -324,8 +324,8 @@ These five habits help with everyday care between professional visits. When it i
     date: "2026-02-24",
     topic: "Pet stains",
     author: "Ernest Steamers",
-    serviceHref: "/services/carpet-cleaning/",
-    serviceLabel: "Carpet cleaning",
+    serviceHref: "/services/pet-stain-odor-removal/",
+    serviceLabel: "Pet stain & odor removal",
     serviceValue: "Carpet Cleaning",
     content: `## The Hidden Problem with Pet Accidents
 

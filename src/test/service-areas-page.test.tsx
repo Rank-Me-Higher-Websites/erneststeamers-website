@@ -77,11 +77,14 @@ describe("service areas page", () => {
       expect(labels).toEqual([...region.towns]);
       seen.push(...labels.filter((label): label is string => Boolean(label)));
       const townLinks = [...(card?.querySelectorAll("ul a") ?? [])];
-      if (region.towns.includes("Franklin Park")) {
-        expect(townLinks.map((link) => link.textContent)).toEqual(["Franklin Park"]);
-        expect(townLinks[0]?.getAttribute("href")).toBe("/locations/franklin-park/");
-      } else {
-        expect(townLinks).toHaveLength(0);
+      expect(townLinks.map((link) => link.textContent)).toEqual([...region.towns]);
+      for (const link of townLinks) {
+        const href = link.getAttribute("href") ?? "";
+        if (link.textContent === "Franklin Park") {
+          expect(href).toBe("/locations/franklin-park/");
+        } else {
+          expect(href).toMatch(/^\/service-areas\/[a-z-]+\/$/);
+        }
       }
       expect(card?.querySelector(`a[href='${region.serviceHref}']`)?.textContent).toBe(region.serviceLabel);
       expect(region.access.split(/\s+/).filter(Boolean).length).toBeGreaterThanOrEqual(70);

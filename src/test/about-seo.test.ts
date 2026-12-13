@@ -5,7 +5,7 @@ describe("about SEO", () => {
   const seo = getSeo("/about/");
 
   it("keeps one short title, a description with the phone, and a trailing-slash canonical", () => {
-    expect(seo.title).toBe("About Ernest Steamers | Carpet Cleaning in Franklin Park, IL");
+    expect(seo.title).toBe("About Ernest Steamers | Franklin Park Carpet Cleaning");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description).toBe(
       "Meet Ernest Steamers, a Franklin Park, IL carpet, rug and upholstery steam cleaning company serving Chicago and the suburbs. Call (630) 830-9867.",
