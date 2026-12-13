@@ -528,9 +528,9 @@ Quality upholstery is a real investment. Regular professional cleaning protects 
   {
     slug: "carpet-cleaning-allergies-indoor-air-quality",
     title: "How Carpet Cleaning Reduces Allergies",
-    metaTitle: "How Carpet Cleaning Reduces Allergies | Ernest Steamers",
+    metaTitle: "Carpet Allergies: How Cleaning Helps | Ernest Steamers",
     metaDescription:
-      `See how hot-water extraction removes dust, dander and pollen held in carpet, for Chicago-area homes. Call ${PHONE_DISPLAY} today.`,
+      `Carpet allergens — dust, dander and pollen — sit in the pile. See how hot-water extraction removes them for Chicago-area homes. Call ${PHONE_DISPLAY} today.`,
     excerpt:
       "Dirty carpets are one of the biggest triggers for indoor allergies. Dust mites, pet dander, and pollen get trapped in carpet fibers. Here's how professional cleaning can dramatically reduce symptoms.",
     image: "allergies",
@@ -624,7 +624,7 @@ Our technicians clean the rooms you list. Ask about the cleaning solution when y
   {
     slug: "commercial-carpet-cleaning-business",
     title: "Commercial Carpet Cleaning: Why It Matters for Your Business",
-    metaTitle: "Commercial Carpet Cleaning in Chicago | Ernest Steamers",
+    metaTitle: "Why Commercial Carpet Cleaning Matters | Ernest Steamers",
     metaDescription:
       `Commercial carpet cleaning for offices, lobbies and shops across Chicago and the suburbs, from the Ernest Steamers Franklin Park crew. Call ${PHONE_DISPLAY}.`,
     excerpt:

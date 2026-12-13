@@ -6,10 +6,10 @@ describe("home SEO", () => {
   const seo = getSeo("/");
 
   it("keeps the title and description within the SERP limits", () => {
-    expect(seo.title).toBe("Carpet Cleaning in Chicago & Suburbs | Ernest Steamers");
+    expect(seo.title).toBe("Steamers Carpet Cleaners in Chicago | Ernest Steamers");
     expect(seo.title.length).toBeLessThanOrEqual(60);
     expect(seo.description).toBe(
-      "Book carpet steam cleaning from $99 in Chicago and the suburbs. Request a quote for rugs, sofas or tile from our Franklin Park crew. Call (630) 830-9867.",
+      "Ernest Steamers carpet cleaners steam clean carpet from $99 in Chicago and suburbs. Rugs, sofas, tile quoted in Franklin Park. Call (630) 830-9867.",
     );
     expect(seo.description.length).toBeGreaterThanOrEqual(120);
     expect(seo.description.length).toBeLessThanOrEqual(155);

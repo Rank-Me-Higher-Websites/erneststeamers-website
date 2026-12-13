@@ -27,8 +27,8 @@ export const serviceDetails = [
   {
     id: "upholstery",
     path: "/services/upholstery-cleaning/",
-    title: "Upholstery Cleaning in Chicago & Suburbs | Ernest Steamers",
-    description: "Request an in-home sofa, sectional or chair cleaning quote from our Franklin Park crew. Tell us which pieces need cleaning and where they are located.",
+    title: "Couch & Upholstery Cleaning in Chicago | Ernest Steamers",
+    description: "Couch cleaning service in Chicago and suburbs: sofas, sectionals and chairs cleaned in home by our Franklin Park crew. Call (630) 830-9867 for a quote.",
     heading: "Upholstery cleaning in Chicago and the suburbs",
     intro: "A three-seat sofa and a pair of armchairs are different jobs. Tell us which pieces you want cleaned so we can price the visit around your furniture. Our technicians clean sofas, sectionals, chairs and ottomans in the room where they sit, working across seats, arms and the front of the back cushions — the surfaces that collect dust, skin oils and everyday soil between visits. Upholstery cleaning can be booked on its own or added to a carpet cleaning visit in the same home.",
     jobCaption: "On this sofa, the technician uses a hand tool to clean the seat cushion right up to the seam.",

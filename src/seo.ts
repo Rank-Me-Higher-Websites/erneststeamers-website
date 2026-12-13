@@ -91,8 +91,8 @@ const cityLabel = `${PRIMARY_LOCATION.city}, ${PRIMARY_LOCATION.region}`;
 
 const pages: Record<string, PageCopy> = {
   "/": {
-    title: "Carpet Cleaning in Chicago & Suburbs | Ernest Steamers",
-    description: `Book carpet steam cleaning from $99 in Chicago and the suburbs. Request a quote for rugs, sofas or tile from our Franklin Park crew. Call ${NAP.phoneDisplay}.`,
+    title: "Steamers Carpet Cleaners in Chicago | Ernest Steamers",
+    description: `Ernest Steamers carpet cleaners steam clean carpet from $99 in Chicago and suburbs. Rugs, sofas, tile quoted in Franklin Park. Call ${NAP.phoneDisplay}.`,
     faq: true,
     image: `${SITE}/images/home/og.jpg`,
   },

@@ -10,8 +10,8 @@ const currentTitles: Record<string, string> = {
   "remove-pet-stains-odors": "How to Remove Pet Stains & Odors for Good | Ernest Steamers",
   "steam-cleaning-vs-dry-cleaning-carpet": "Steam Cleaning vs. Dry Cleaning Carpet | Ernest Steamers",
   "upholstery-cleaning-benefits": "Upholstery Cleaning Benefits in Chicago | Ernest Steamers",
-  "carpet-cleaning-allergies-indoor-air-quality": "How Carpet Cleaning Reduces Allergies | Ernest Steamers",
-  "commercial-carpet-cleaning-business": "Commercial Carpet Cleaning in Chicago | Ernest Steamers",
+  "carpet-cleaning-allergies-indoor-air-quality": "Carpet Allergies: How Cleaning Helps | Ernest Steamers",
+  "commercial-carpet-cleaning-business": "Why Commercial Carpet Cleaning Matters | Ernest Steamers",
 };
 
 describe("blog SEO", () => {
