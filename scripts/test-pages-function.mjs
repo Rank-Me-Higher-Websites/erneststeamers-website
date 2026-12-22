@@ -62,6 +62,8 @@ function startPages(bindings = []) {
     "127.0.0.1",
     "--show-interactive-dev-session=false",
     "--log-level=info",
+    // The date in wrangler.jsonc is for the live Worker and can be newer than the local runtime.
+    "--compatibility-date=2026-10-01",
   ];
   for (const binding of bindings) args.push("--binding", binding);
   const child = spawn("npx", args, {
@@ -158,8 +160,8 @@ const mock = await startMock();
 let pages;
 
 try {
-  writeFileSync(".dev.vars", `N8N_LEAD_WEBHOOK=http://127.0.0.1:${MOCK_PORT}/webhook\n`);
-  pages = startPages([`N8N_LEAD_WEBHOOK=http://127.0.0.1:${MOCK_PORT}/webhook`]);
+  writeFileSync(".dev.vars", `LEAD_WEBHOOK=http://127.0.0.1:${MOCK_PORT}/webhook\n`);
+  pages = startPages([`LEAD_WEBHOOK=http://127.0.0.1:${MOCK_PORT}/webhook`]);
   await pages.ready;
 
   const ok = await post(lead);
@@ -168,7 +170,7 @@ try {
   assert(mock.hits[0].url === "/webhook", `unexpected webhook path ${mock.hits[0].url}`);
   assert(mock.hits[0].json.name === lead.name, "webhook payload missing name");
   assert(mock.hits[0].json.website === undefined, "honeypot field was forwarded");
-  assert(!JSON.stringify(mock.hits[0].json).includes("N8N_LEAD_WEBHOOK"), "env var name leaked into payload");
+  assert(!JSON.stringify(mock.hits[0].json).includes("LEAD_WEBHOOK"), "env var name leaked into payload");
 
   const bot = await post({ ...lead, website: "https://spam.example" });
   assert(bot.status === 200 && bot.json?.ok === true, `honeypot should return {ok:true}, got ${bot.status} ${JSON.stringify(bot.json)}`);
@@ -176,21 +178,32 @@ try {
 
   mock.setStatus(500);
   const failed = await post({ ...lead, name: "Should Fail" });
-  assert(failed.status === 502, `expected 502 when n8n is not 2xx, got ${failed.status}`);
-  assert(mock.hits.length === 2, "non-2xx n8n response should still be attempted");
+  assert(failed.status === 502, `expected 502 when the webhook is not 2xx, got ${failed.status}`);
+  assert(mock.hits.length === 2, "non-2xx response should still be attempted");
   console.log("webhook configured: forward, honeypot drop, and 502 ok");
 
-  await stop(pages.child);
-  pages = null;
-  rmSync(".dev.vars", { force: true });
-
-  const before = mock.hits.length;
-  pages = startPages();
-  await pages.ready;
-  const missing = await post(lead);
-  assert(missing.status === 502, `expected 502 when N8N_LEAD_WEBHOOK is unset, got ${missing.status} ${JSON.stringify(missing.json)}`);
-  assert(mock.hits.length === before, "unset webhook still forwarded");
-  console.log("unset N8N_LEAD_WEBHOOK returns 502 and does not forward");
+  // Default address: checked with a fake fetch, so the real Worker never gets a test lead.
+  const { onRequestPost } = await import("../functions/api/leads.js");
+  const realFetch = globalThis.fetch;
+  const sent = [];
+  let response;
+  try {
+    globalThis.fetch = async (url, init) => {
+      sent.push({ url, body: JSON.parse(init.body) });
+      return new Response("{}", { status: 200 });
+    };
+    const request = new Request("https://example.com/api/leads", { method: "POST", body: JSON.stringify(lead) });
+    response = await onRequestPost({ request, env: { N8N_LEAD_WEBHOOK: "https://old.example.com/webhook" } });
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+  assert(response.status === 200 && sent.length === 1, `default address: expected one accepted call, got ${response.status}, ${sent.length}`);
+  assert(
+    sent[0].url === "https://automations.rmh-websites-ccad48.workers.dev/webhook/b276c9c8-38b7-4058-84b2-11a154d7c943",
+    `unexpected default address ${sent[0].url}`,
+  );
+  assert(sent[0].body.name === lead.name && sent[0].body.website === undefined, "default address: wrong payload");
+  console.log("default address is the automations Worker and the old n8n secret is ignored");
 } finally {
   if (pages) await stop(pages.child);
   rmSync(".dev.vars", { force: true });

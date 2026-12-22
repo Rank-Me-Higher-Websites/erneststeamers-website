@@ -1,10 +1,9 @@
 // Cloudflare Worker front for erneststeamers.com (Workers + Cloudflare for SaaS).
 // Lead handling: the quote form POSTs JSON to /api/leads. That endpoint is a
-// Pages Function (functions/api/leads.js) reading the N8N_LEAD_WEBHOOK secret,
-// which is not readable/transferable via the API, so /api/leads is proxied
-// unchanged to the Pages project where the Function + secret live. Behaviour
-// (honeypot, 400 on bad JSON, 502 on missing webhook / n8n non-2xx, {ok:true}
-// on success) is therefore identical to the pre-move site.
+// Pages Function (functions/api/leads.js), so /api/leads is proxied unchanged
+// to the Pages project. Behaviour (honeypot, 400 on bad JSON, 502 when the
+// automations Worker refuses, {ok:true} on success) is therefore identical to
+// the pre-move site.
 // Static content: served from the ASSETS binding when a build has been
 // deployed with one (wrangler.jsonc assets ./dist); until then proxied
 // unchanged from the Pages origin so content can never go stale vs Pages.
@@ -51,7 +50,7 @@ export default {
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { Location: url.toString() } });
     }
-    // Lead endpoint: always the Pages Function (holds N8N_LEAD_WEBHOOK).
+    // Lead endpoint: always the Pages Function.
     if (url.pathname === '/api/leads') {
       return withHeaders(await proxy(request, url), host, canonical);
     }

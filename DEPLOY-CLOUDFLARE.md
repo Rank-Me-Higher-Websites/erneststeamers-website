@@ -20,21 +20,23 @@ Pages Functions are picked up from `/functions` automatically. There is no secon
 
 ## Environment variables
 
-Set this for **Production** and **Preview**. Mark it **Encrypt** (secret). Do not prefix it with `VITE_`.
+None is required. Do not prefix it with `VITE_`.
 
 | Name | Required | Value |
 | --- | --- | --- |
-| `N8N_LEAD_WEBHOOK` | Yes | The full n8n webhook URL that should receive quote requests |
+| `LEAD_WEBHOOK` | No | Sends quote requests somewhere else than the address in `functions/api/leads.js` (tests, another receiver) |
 
-The browser posts the quote form to `/api/leads`. `functions/api/leads.js` reads `N8N_LEAD_WEBHOOK` from `context.env` and forwards the JSON. A 2xx response from n8n returns `{ok:true}`. If the variable is missing, or n8n returns a non-2xx, the function returns `502`. A non-empty `website` field is a honeypot: the function returns `{ok:true}` and does not call n8n.
+The browser posts the quote form to `/api/leads`. `functions/api/leads.js` forwards the JSON to the Rank Me Higher automations Worker (`https://automations.rmh-websites-ccad48.workers.dev`), which replaced n8n on 2026-12-22 and sends it to GoHighLevel and Telegram. A 2xx response returns `{ok:true}`, anything else `502`. A non-empty `website` field is a honeypot: the function returns `{ok:true}` and forwards nothing.
+
+The Pages project still has the old secret `N8N_LEAD_WEBHOOK`. Nothing reads it; it can be deleted.
 
 Do not set `DATABASE_URL`. Nothing in the Pages build or the Function reads it.
 
-Local check, without committing the URL:
+Local check, without sending a real lead:
 
 ```bash
 # .dev.vars (gitignored)
-N8N_LEAD_WEBHOOK=https://example.test/webhook
+LEAD_WEBHOOK=https://example.test/webhook
 npx wrangler pages dev dist --port 8788 --ip 127.0.0.1
 ```
 
@@ -68,13 +70,13 @@ In-app navigation still uses the React router. A direct request for an unknown U
 
 `serve.js` used to insert each quote into a Postgres `leads` table (`DATABASE_URL`, columns for name, email, phone, address, service, rooms, square footage, preferred date, message, source, user agent, and IP) and then POST the same lead to n8n.
 
-That database was only a second copy of the quote. n8n is the store the business actually uses. The Pages Function does not write to Postgres.
+That database was only a second copy of the quote. The automations Worker keeps the lead and passes it to GoHighLevel, which the business actually uses. The Pages Function does not write to Postgres.
 
 | Option | Why it is not used |
 | --- | --- |
 | Keep Postgres via Hyperdrive | Would preserve the duplicate log, but the Function would need a database binding and the external database would have to stay up. A failed insert would be a second way for the form to break. |
-| Move `leads` to D1 | Would be a new database and a new write path that can drift from n8n. Nothing else in the app reads historical leads. |
-| Drop Postgres | The form still delivers the lead to n8n. No `pg` client, no `DATABASE_URL`, no Hyperdrive or D1 binding. |
+| Move `leads` to D1 | Would be a new database and a new write path that can drift from GoHighLevel. Nothing else in the app reads historical leads. |
+| Drop Postgres | The form still delivers the lead to the automations Worker. No `pg` client, no `DATABASE_URL`, no Hyperdrive or D1 binding. |
 
 Postgres is dropped. Do not add a D1 or Hyperdrive binding for this site.
 
