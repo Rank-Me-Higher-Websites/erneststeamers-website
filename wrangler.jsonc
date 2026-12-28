@@ -15,9 +15,9 @@
     "not_found_handling": "404-page",
     "run_worker_first": true
   },
-  "observability": { "enabled": true },
-  "routes": [
-    { "pattern": "erneststeamers.com/*", "zone_name": "cdlagency.com" },
-    { "pattern": "www.erneststeamers.com/*", "zone_name": "cdlagency.com" }
-  ]
+  "services": [
+    { "binding": "WEBSITE_LEADS", "service": "automations" }
+  ],
+  "observability": { "enabled": true }
+  // Routes erneststeamers.com/* and www.erneststeamers.com/* are managed in Cloudflare.
 }
