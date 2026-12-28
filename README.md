@@ -1,6 +1,6 @@
 # Ernest Steamers
 
-Carpet, rug, and upholstery steam-cleaning lead site for Chicago and the suburbs. The production build is static HTML for Cloudflare Pages. Quote requests go to the automations Worker through a Pages Function.
+Carpet, rug, and upholstery steam-cleaning lead site for Chicago and the suburbs. The production build is static HTML served by the Cloudflare Worker `erneststeamers-website`. Quote requests go to `/api/leads`, which the Worker forwards through the `WEBSITE_LEADS` service binding.
 
 **NAP:** Ernest Steamers · (630) 403-0180 · 10549 Crown Rd #4, Franklin Park, IL 60131 (`/locations/franklin-park`). Bartlett is a town served, not an office. Sister company: [Ernest Windows](https://ernestwindows.com).
 
@@ -12,13 +12,13 @@ npm test         # vitest
 npm run dev      # Vite dev server
 ```
 
-Cloudflare Pages settings, the lead address, and the Postgres decision are in [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). Build command: `npm run build`. Output directory: `dist`. This repo does not change DNS.
+Pushes to `main` build with `npm run build` and deploy the Worker with Wrangler. Custom hostnames stay attached in Cloudflare. The lead address and the Postgres decision are in [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). This repo does not change DNS.
 
 `npm run build` writes one HTML file per route (`/`, `/services`, `/service-areas`, `/about`, `/blog`, each `/blog/:slug`, `/locations/franklin-park`, and `/funnel`) plus `dist/404.html` from `public/404.html`. Each file includes that page's title, meta description, canonical, NAP, and JSON-LD without requiring JavaScript.
 
 ## Quote form
 
-The form posts JSON to `/api/leads`. `functions/api/leads.js` forwards that JSON to the Rank Me Higher automations Worker, which replaced n8n.
+The form posts JSON to `/api/leads`. The Worker forwards that JSON to the Rank Me Higher automations Worker through `WEBSITE_LEADS`. `functions/api/leads.js` remains for the Pages Function path.
 
 | Variable | Where it is read | Required |
 | --- | --- | --- |

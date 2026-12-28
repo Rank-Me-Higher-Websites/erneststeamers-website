@@ -1,8 +1,6 @@
 // Ernest Steamers site rules, ported from public/_redirects + public/_headers
 // and functions/_middleware.js (www -> apex, handled via ALIAS_HOSTS in index.js).
 
-export const PAGES_ORIGIN = 'https://erneststeamers.pages.dev';
-
 // Legacy 301s from public/_redirects (exact paths; prefix rules below).
 const EXACT = {
   '/about-us': '/about/', '/about-us/': '/about/',

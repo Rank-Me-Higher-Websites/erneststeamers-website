@@ -1,12 +1,4 @@
-// Cloudflare Worker front for erneststeamers.com (Workers + Cloudflare for SaaS).
-// Lead handling: the quote form POSTs JSON to /api/leads. That endpoint is a
-// Pages Function (functions/api/leads.js), so /api/leads is proxied unchanged
-// to the Pages project. Behaviour (honeypot, 400 on bad JSON, 502 when the
-// automations Worker refuses, {ok:true} on success) is therefore identical to
-// the pre-move site.
-// Static content: served from the ASSETS binding when a build has been
-// deployed with one (wrangler.jsonc assets ./dist); until then proxied
-// unchanged from the Pages origin so content can never go stale vs Pages.
+// Static Assets and scoped lead service; no Pages origin fallback.
 import * as site from './site.js';
 
 function withHeaders(res, host, canonical) {
@@ -18,20 +10,30 @@ function withHeaders(res, host, canonical) {
   return out;
 }
 
-async function proxy(request, url) {
-  const target = new URL(url.pathname + url.search, site.PAGES_ORIGIN);
-  const headers = new Headers(request.headers);
-  headers.delete('host');
-  const ip = request.headers.get('CF-Connecting-IP');
-  if (ip) { headers.set('X-Forwarded-For', ip); headers.set('X-Real-IP', ip); }
-  headers.set('X-Forwarded-Host', url.hostname);
-  headers.set('X-Forwarded-Proto', 'https');
-  return fetch(target.toString(), {
-    method: request.method,
-    headers,
-    body: ['GET', 'HEAD'].includes(request.method) ? undefined : request.body,
-    redirect: 'manual',
+async function handleLead(request, env) {
+  const json = (status, ok) => new Response(JSON.stringify({ ok }), {
+    status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
   });
+  if (request.method !== 'POST') return json(405, false);
+  let payload;
+  try { payload = await request.json(); } catch { return json(400, false); }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return json(400, false);
+  if (typeof payload.website === 'string' && payload.website.trim() !== '') return json(200, true);
+  const present = (field) => typeof payload[field] === 'string' && payload[field].trim() !== '';
+  if (!['name', 'phone', 'email', 'address', 'service'].every(present)) return json(400, false);
+  if (!env.WEBSITE_LEADS) return json(502, false);
+  const headers = new Headers({ 'Content-Type': 'application/json' });
+  for (const name of ['Origin', 'Referer', 'CF-Connecting-IP', 'User-Agent']) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  const { website, ...lead } = payload;
+  try {
+    const upstream = await env.WEBSITE_LEADS.fetch('https://automations/v1/leads/erneststeamers/lead', {
+      method: 'POST', headers, body: JSON.stringify(lead),
+    });
+    return json(upstream.ok ? 200 : 502, upstream.ok);
+  } catch { return json(502, false); }
 }
 
 export default {
@@ -50,9 +52,8 @@ export default {
       url.protocol = 'https:';
       return new Response(null, { status: 301, headers: { Location: url.toString() } });
     }
-    // Lead endpoint: always the Pages Function.
     if (url.pathname === '/api/leads') {
-      return withHeaders(await proxy(request, url), host, canonical);
+      return withHeaders(await handleLead(request, env), host, canonical);
     }
     const r = site.redirect(url);
     if (r) return withHeaders(r, host, canonical);
@@ -61,6 +62,6 @@ export default {
       const res = await env.ASSETS.fetch(request);
       return withHeaders(res, host, canonical);
     }
-    return withHeaders(await proxy(request, url), host, canonical);
+    return withHeaders(new Response('Static assets unavailable', {status: 503}), host, canonical);
   },
 };
