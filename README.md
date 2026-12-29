@@ -12,7 +12,7 @@ npm test         # vitest
 npm run dev      # Vite dev server
 ```
 
-Pushes to `main` build with `npm run build` and deploy the Worker with Wrangler. Custom hostnames stay attached in Cloudflare. The lead address and the Postgres decision are in [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). This repo does not change DNS.
+Pushes to `main` run GitHub Actions, which builds with `npm run build` and deploys the Worker with Wrangler to the Rank Me Higher Cloudflare account (ccad48d7cb8a4150f8b1e49578faeefe). The account is pinned in wrangler.jsonc and .github/workflows/deploy-worker.yml. Custom hostnames stay attached in Cloudflare. The lead address and the Postgres decision are in [DEPLOY-CLOUDFLARE.md](DEPLOY-CLOUDFLARE.md). This repo does not change DNS.
 
 `npm run build` writes one HTML file per route (`/`, `/services`, `/service-areas`, `/about`, `/blog`, each `/blog/:slug`, `/locations/franklin-park`, and `/funnel`) plus `dist/404.html` from `public/404.html`. Each file includes that page's title, meta description, canonical, NAP, and JSON-LD without requiring JavaScript.
 
