@@ -1,6 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "erneststeamers-website",
+  // Rank Me Higher Cloudflare account
+  "account_id": "ccad48d7cb8a4150f8b1e49578faeefe",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
